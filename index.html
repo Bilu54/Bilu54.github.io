@@ -22,7 +22,6 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#content">Content</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -224,9 +223,10 @@
         <span><span class="em brand"><i></i></span>Brand</span>
       </div>
 
+      <div class="feat-hdr rv"><span>Featured</span></div>
       <div class="proj-grid">
         <article class="proj-card rv span2">
-          <a class="shot contain" href="projects/reach.html"><img src="img/reach-assembly.webp" alt="REACH full assembly CAD: drive base, two-rail mast and SO-101 arms" loading="lazy"></a>
+          <a class="shot contain" href="projects/reach.html"><img src="img/reach-cad-poses.webp" alt="REACH CAD with the mast extended and retracted" loading="lazy"></a>
           <div class="proj-body">
           <div class="proj-top">
             <span class="em wip"><i></i></span>
@@ -316,58 +316,37 @@
           <div class="proj-links"><a class="plink primary" href="projects/plant-pal.html">Read the build</a><a class="plink" href="https://devpost.com/software/plant-pal-tpl7e4" target="_blank" rel="noopener">Devpost V1</a><a class="plink" href="https://devpost.com/software/plant-pal-4d8lw2" target="_blank" rel="noopener">Devpost V2</a></div>
           </div>
         </article>
-        <article class="proj-card rv">
-          <a class="shot" href="img/drone-frame.webp"><img src="img/drone-frame-sm.webp" alt="450 mm quadcopter frame with motors and wiring on a workbench" loading="lazy"></a>
-          <div class="proj-body">
-          <div class="proj-top">
-            <span class="em wip"><i></i></span>
-            <span class="proj-status">In progress · Personal · Nov 2025</span>
+      </div>
+      <div class="more rv">
+        <div class="more-hdr"><span>More builds</span><span>Smaller, earlier or still on paper</span></div>
+        <div class="more-row">
+          <a class="more-thumb" href="img/drone-frame.webp"><img src="img/drone-frame-sm.webp" alt="Drone" loading="lazy"></a>
+          <div class="more-main">
+            <div class="more-top"><span class="em wip"><i></i></span><b>Drone</b><span class="proj-status">In progress · Personal · Nov 2025</span></div>
+            <p>A 450 mm line-of-sight quad on Betaflight: receiver and all four motors verified on the bench; arming and throttle response are the open problem before a first hover.</p>
           </div>
-          <h3 class="proj-name">Drone (LOS quadcopter)</h3>
-          <p class="proj-desc">A few-week build of a 450 mm line-of-sight quad to learn multirotor hardware: F7 flight controller on Betaflight, 4-in-1 ESC, A2212 920 KV motors and a FlySky iBUS receiver. The receiver and all four motors check out on the bench. Arming and throttle response are the open problem before a first hover.</p>
-          <div class="tags"><span class="tag">Betaflight</span><span class="tag">STM32 F7</span><span class="tag">Brushless ESC</span><span class="tag">iBUS</span></div>
-          
+        </div>
+        <div class="more-row">
+          <div class="more-thumb perf"></div>
+          <div class="more-main">
+            <div class="more-top"><span class="em prop"><i></i></span><b>AutoDock</b><span class="proj-status">Proposal · element14 challenge</span></div>
+            <p>An autonomous EV-charging arm proposal: SO-ARM100, AprilTag visual servoing and ADI sensors, with a full BOM. Proposal stage, not built.</p>
           </div>
-        </article>
-        <article class="proj-card rv">
-          <div class="shot perf-head perf"></div>
-          <div class="proj-body">
-          <div class="proj-top">
-            <span class="em prop"><i></i></span>
-            <span class="proj-status">Proposal · element14 challenge</span>
+        </div>
+        <div class="more-row">
+          <div class="more-thumb perf"></div>
+          <div class="more-main">
+            <div class="more-top"><span class="em done"><i></i></span><b>DebtZero</b><span class="proj-status">Shipped · Software</span></div>
+            <p>A zero-install personal finance app in a single HTML file, with avalanche and snowball payoff plans and a credit-utilization dashboard.</p>
           </div>
-          <h3 class="proj-name">AutoDock</h3>
-          <p class="proj-desc">A proposal for the element14 EZ-EV Smart Transportation Design Challenge: an autonomous robotic EV-charging arm using an SO-ARM100, AprilTag visual servoing and ADI sensors, with a full BOM and blog plan. Proposal stage, not built.</p>
-          <div class="tags"><span class="tag">SO-ARM100</span><span class="tag">AprilTag</span><span class="tag">Visual servoing</span><span class="tag">ADI sensors</span></div>
-          
+        </div>
+        <div class="more-row">
+          <div class="more-thumb perf"></div>
+          <div class="more-main">
+            <div class="more-top"><span class="em brand"><i></i></span><b>Spectra</b><span class="proj-status">Brand in development</span></div>
+            <p>A long-term hardware brand for polished STEM kits and dev boards that make hardware education accessible to young engineers.</p>
           </div>
-        </article>
-        <article class="proj-card rv">
-          <div class="shot perf-head perf"></div>
-          <div class="proj-body">
-          <div class="proj-top">
-            <span class="em done"><i></i></span>
-            <span class="proj-status">Shipped · Software</span>
-          </div>
-          <h3 class="proj-name">DebtZero</h3>
-          <p class="proj-desc">A zero-install personal finance app delivered as a single HTML file. It tracks income, bills and debt with avalanche and snowball payoff plans, budgeting tabs, a payment log and a credit-utilization dashboard.</p>
-          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">localStorage</span><span class="tag">Data visualization</span></div>
-          
-          </div>
-        </article>
-        <article class="proj-card rv">
-          <div class="shot perf-head perf"></div>
-          <div class="proj-body">
-          <div class="proj-top">
-            <span class="em brand"><i></i></span>
-            <span class="proj-status">Brand in development</span>
-          </div>
-          <h3 class="proj-name">Spectra</h3>
-          <p class="proj-desc">A long-term hardware brand: polished STEM development kits and boards that make hardware education accessible to young engineers. The near-term goal is one production-quality product worth pitching.</p>
-          <div class="tags"><span class="tag">Product design</span><span class="tag">Fusion 360</span><span class="tag">STEM education</span></div>
-          
-          </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -578,72 +557,18 @@
   </section>
 
   <!-- ── CONTENT ───────────────────────────────────────────────────────── -->
-  <section id="content" class="sec">
-    <div class="sec-hdr rv">
-      <span class="idx"><i></i><b>05</b></span>
-      <h2 class="sec-title">Content</h2>
-      <div class="sec-note">bilal.diary</div>
+  <aside class="diary-strip rv" aria-label="bilal.diary">
+    <div class="diary-inner">
+      <span class="diary-name">bilal<em>.diary</em></span>
+      <p>I also document life as a first-generation international engineering student at Drexel, and help students from Pakistan through admissions and visas.</p>
+      <a class="plink" href="https://instagram.com/bilal.diary" target="_blank" rel="noopener">@bilal.diary</a>
     </div>
-    <div class="sec-body">
-      <div class="brand-panel rv">
-        <div class="brand-main">
-          <div class="blog-brand">bilal<em>.diary</em></div>
-          <p class="blog-desc">
-            Documenting the real, unfiltered experience of being an international student
-            from Pakistan at Drexel University — the grind, the wins, and everything
-            in between. My content has directly inspired many prospective students to
-            pursue studying in the US, particularly at Drexel.
-          </p>
-        </div>
-        <div class="brand-metrics">
-          <div class="bm">
-            <span class="bm-glyph g-solid"><i></i></span>
-            <span class="bm-label">Int'l<br>student life</span>
-          </div>
-          <div class="bm">
-            <span class="bm-glyph g-ring"><i></i></span>
-            <span class="bm-label">Maker<br>projects</span>
-          </div>
-          <div class="bm">
-            <span class="bm-glyph g-half"><i></i></span>
-            <span class="bm-label">Drexel<br>experience</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar rv">
-          <div class="pillar-n">1</div>
-          <div class="pillar-title">Student life</div>
-          <p class="pillar-desc">
-            Navigating US college life as a first-generation international student
-            from Rawalpindi — the culture, the campus, the hustle.
-          </p>
-        </div>
-        <div class="pillar rv">
-          <div class="pillar-n">2</div>
-          <div class="pillar-title">Engineering</div>
-          <p class="pillar-desc">
-            Behind-the-scenes of building hardware projects, co-op experiences,
-            hackathons, and maker culture at Drexel.
-          </p>
-        </div>
-        <div class="pillar rv">
-          <div class="pillar-n">3</div>
-          <div class="pillar-title">Community</div>
-          <p class="pillar-desc">
-            Helping Pakistani students with admissions, visas, and building a life
-            at a US university. Also running a charity back home.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  </aside>
 
   <!-- ── CONTACT ───────────────────────────────────────────────────────── -->
   <section id="contact" class="sec">
     <div class="sec-hdr rv">
-      <span class="idx"><i></i><b>06</b></span>
+      <span class="idx"><i></i><b>05</b></span>
       <h2 class="sec-title">Contact</h2>
       <div class="sec-note">Open channel</div>
     </div>
