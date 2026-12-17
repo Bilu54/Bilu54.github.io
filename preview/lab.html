@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-color="braun" data-type="a" data-layout="stack">
+<html lang="en" data-color="braun" data-type="b" data-layout="grid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -128,6 +128,23 @@ html[data-color="dark"] .switch i { transform: translateX(20px); background:var(
 .lk:hover { color:var(--ink); border-color:var(--ink); }
 .lk.primary { color:var(--acc); border-color:var(--acc); }
 
+
+/* grid refinements */
+html[data-layout="grid"] .proj { display:flex; flex-direction:column; }
+html[data-layout="grid"] .proj .body { display:flex; flex-direction:column; flex:1; }
+html[data-layout="grid"] .links { margin-top:auto; padding-top:1.1rem; }
+html[data-layout="grid"] .links .lk:nth-child(n+3) { display:none; }
+html[data-layout="grid"] .proj:first-child { grid-column:auto; }
+html[data-layout="grid"] .proj.wide { grid-column: span 2; }
+html[data-layout="grid"] .proj.wide .media { aspect-ratio: 16/8; }
+.no { white-space:nowrap; }
+.meta { flex-wrap:wrap; row-gap:.4rem; }
+/* mono body needs a smaller size and a shorter line */
+html[data-type="b"] body { font-size:15.5px; line-height:1.65; }
+html[data-type="b"] .line { font-size:1.08rem; }
+html[data-type="b"] .story p { font-size:1rem; }
+.story p, .exp p, .svr-note { max-width: 62ch; }
+
 /* layout: stack (Steven-style) */
 html[data-layout="stack"] .projects { display:grid; gap:1.6rem; }
 html[data-layout="stack"] .proj { display:grid; grid-template-columns: 1.15fr 1fr; }
@@ -202,6 +219,7 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
   .lab { left:auto; right:12px; width:240px; bottom:12px; }
 }
 @media (max-width: 560px) {
+  html[data-layout="grid"] .proj.wide { grid-column:auto; }
   .bar .key.email { font-size:0; padding:.55rem .7rem; }
   .bar .key.email::before { content:'@'; font-size:.8rem; }
   .hud .note { display:none; }
@@ -269,7 +287,7 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
         </div>
       </div>
       <div class="projects">
-      <article class="proj" data-cats="robotics electronics">
+      <article class="proj wide" data-cats="robotics electronics">
         <a class="media" href="../projects/reach.html" tabindex="-1" aria-hidden="true"><img src="../img/reach-gazebo.webp" alt="REACH: Assistive shelf-retrieval robot" loading="lazy" style="object-position:50% 50%"></a>
         <div class="body">
           <div class="meta"><span class="no">EE-01</span><span class="badge wip"><i></i>In build · senior design</span></div>
@@ -302,21 +320,10 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
           <div class="links"><a class="lk primary" href="../projects/spot-it-sort-it.html">Read the full build →</a><a class="lk" href="https://lnkd.in/p/enrujaZy" target="_blank" rel="noopener">Video ↗</a><a class="lk" href="https://github.com/Bilu54/viam-spot-it-sort-it" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
-      <article class="proj" data-cats="electronics product">
-        <a class="media" href="../projects/plant-pal.html" tabindex="-1" aria-hidden="true"><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal: Plant monitor, V1 to V2.1" loading="lazy" style="object-position:55% 45%"></a>
-        <div class="body">
-          <div class="meta"><span class="no">EE-04</span><span class="badge first"><i></i>Autodesk Hardware Track · DragonHacks 2025</span></div>
-          <h3>Plant Pal</h3>
-          <p class="kind">Plant monitor, V1 to V2.1</p>
-          <ul class="pts"><li>V1 placed 2nd at MakeNJIT 2025</li><li>V2 split into plant probes and a room station; 1st at Celebration of Engineering 2025</li><li>V2.1 is a custom PCB I designed and had fabricated</li></ul>
-          <div class="tags"><span>ESP32</span><span>GC9A01</span><span>Custom PCB</span></div>
-          <div class="links"><a class="lk primary" href="../projects/plant-pal.html">Read the full build →</a><a class="lk" href="https://devpost.com/software/plant-pal-tpl7e4" target="_blank" rel="noopener">Devpost V1 ↗</a><a class="lk" href="https://devpost.com/software/plant-pal-4d8lw2" target="_blank" rel="noopener">Devpost V2 ↗</a></div>
-        </div>
-      </article>
       <article class="proj" data-cats="product electronics">
         <a class="media" href="../projects/tether.html" tabindex="-1" aria-hidden="true"><img src="../img/tether-hero.webp" alt="Tether: Bedside lamp" loading="lazy" style="object-position:50% 30%"></a>
         <div class="body">
-          <div class="meta"><span class="no">EE-05</span><span class="badge study"><i></i>Product design studio</span></div>
+          <div class="meta"><span class="no">EE-04</span><span class="badge study"><i></i>Product design studio</span></div>
           <h3>Tether</h3>
           <p class="kind">Bedside lamp</p>
           <ul class="pts"><li>The dimmer knob hangs from the lamp on a twisted copper tether</li><li>Three hand-bent LED filaments with PWM dimming</li><li>CNC-carved walnut stem in a stone-finish pebble base</li></ul>
@@ -327,12 +334,23 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
       <article class="proj" data-cats="electronics">
         <div class="media"><img src="../img/cradleguard-device.webp" alt="CradleGuard: Newborn safety monitor" loading="lazy" style="object-position:50% 50%"></div>
         <div class="body">
-          <div class="meta"><span class="no">EE-06</span><span class="badge first"><i></i>1st · Iron-Circuit Hackathon</span></div>
+          <div class="meta"><span class="no">EE-05</span><span class="badge first"><i></i>1st · Iron-Circuit Hackathon</span></div>
           <h3>CradleGuard</h3>
           <p class="kind">Newborn safety monitor</p>
           <ul class="pts"><li>A swaddle-worn pod tracks rollover, temperature, moisture and pulse</li><li>A wristband alerts parents over ESP-NOW with color and vibration</li><li>Ran end to end in a five-hour IEEE hackathon. A prototype, not a medical device</li></ul>
           <div class="tags"><span>ESP32-S3</span><span>ESP-NOW</span><span>IMU</span></div>
           <div class="links"></div>
+        </div>
+      </article>
+      <article class="proj wide" data-cats="electronics product">
+        <a class="media" href="../projects/plant-pal.html" tabindex="-1" aria-hidden="true"><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal: Plant monitor, V1 to V2.1" loading="lazy" style="object-position:55% 45%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-06</span><span class="badge first"><i></i>Autodesk Hardware Track · DragonHacks 2025</span></div>
+          <h3>Plant Pal</h3>
+          <p class="kind">Plant monitor, V1 to V2.1</p>
+          <ul class="pts"><li>V1 placed 2nd at MakeNJIT 2025</li><li>V2 split into plant probes and a room station; 1st at Celebration of Engineering 2025</li><li>V2.1 is a custom PCB I designed and had fabricated</li></ul>
+          <div class="tags"><span>ESP32</span><span>GC9A01</span><span>Custom PCB</span></div>
+          <div class="links"><a class="lk primary" href="../projects/plant-pal.html">Read the full build →</a><a class="lk" href="https://devpost.com/software/plant-pal-tpl7e4" target="_blank" rel="noopener">Devpost V1 ↗</a><a class="lk" href="https://devpost.com/software/plant-pal-4d8lw2" target="_blank" rel="noopener">Devpost V2 ↗</a></div>
         </div>
       </article>
       <article class="proj" data-cats="robotics">
@@ -419,8 +437,8 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
                   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
   const q = new URLSearchParams(location.search);
   const state = { color: q.get('color') || store.get('lab-color') || 'braun',
-                  type:  q.get('type')  || store.get('lab-type')  || 'a',
-                  layout:q.get('layout')|| store.get('lab-layout')|| 'stack' };
+                  type:  q.get('type')  || store.get('lab-type')  || 'b',
+                  layout:q.get('layout')|| store.get('lab-layout')|| 'grid' };
   let lastLight = state.color === 'dark' ? 'braun' : state.color;
   function apply() {
     root.dataset.color = state.color; root.dataset.type = state.type; root.dataset.layout = state.layout;
