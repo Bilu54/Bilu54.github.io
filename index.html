@@ -232,6 +232,23 @@
     .spec-row dd { color: var(--ink); }
 
     /* ══ PROJECTS ════════════════════════════════════════════════════════ */
+    .origin {
+      position: relative; margin: 0 0 1.7rem; padding: 0.15rem 0 0.15rem 1.4rem;
+      border-left: 1px solid var(--ink);
+    }
+    .origin::before {
+      content: ''; position: absolute; left: -5px; top: 0.3rem;
+      width: 9px; height: 9px; border-radius: 50%; background: var(--orange);
+    }
+    .origin .origin-tag {
+      display: block; margin-bottom: 0.6rem; font-family: var(--f-m); font-size: 0.62rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    }
+    .origin p { font-size: 1.08rem; line-height: 1.72; color: var(--ink); margin: 0; }
+
+    /* design-studio mark: square inside the square */
+    .em.study i { border-radius: 2px; border: 1.5px solid var(--ink); width: 14px; height: 14px; }
+
     .legend {
       display: flex; flex-wrap: wrap; gap: 1.1rem 1.6rem; margin-bottom: 1.5rem;
       font-family: var(--f-m); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
@@ -464,7 +481,7 @@
     <!-- Kinetic balance mobile: four figures hang from balanced rods. Move the pointer or drag across to tip the beams. -->
     <div class="panel rise" id="panel" style="--d:.3s" aria-label="Summary figures shown as a hanging mobile">
       <svg viewBox="0 0 480 480" role="img" aria-labelledby="mobile-title">
-        <title id="mobile-title">Hanging mobile: 4 first-place wins, 19 months at OPEX, 5 industry terms, 8 projects shown</title>
+        <title id="mobile-title">Hanging mobile: 4 first-place wins, 21 months at OPEX, 5 industry terms, 10 projects shown</title>
         <defs>
           <pattern id="grille" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="6" cy="6" r="1.5" fill="#C9C5BD"/>
@@ -502,7 +519,7 @@
                 <line x1="0" y1="0" x2="0" y2="70" stroke="#8d8981" stroke-width="1"/>
                 <g transform="translate(0 70)">
                   <circle cx="0" cy="32" r="32" fill="#F7F5F1" stroke="#22211F" stroke-width="2"/>
-                  <text x="0" y="40" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">19</text>
+                  <text x="0" y="40" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">21</text>
                   <text x="0" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">MONTHS AT</text>
                   <text x="0" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">OPEX</text>
                 </g>
@@ -530,7 +547,7 @@
                 <g transform="translate(0 70)">
                   <circle cx="0" cy="30" r="30" fill="#F7F5F1" stroke="#22211F" stroke-width="2"/>
                   <circle cx="0" cy="30" r="30" fill="url(#grille)" opacity=".9"/>
-                  <text x="0" y="38" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">8</text>
+                  <text x="0" y="38" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">10</text>
                   <text x="0" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">PROJECTS</text>
                   <text x="0" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">SHOWN</text>
                 </g>
@@ -557,11 +574,19 @@
     <div class="sec-body">
       <div class="about-grid">
         <div class="about-text rv">
-          <p>I'm an <strong>Electrical Engineering student</strong> at Drexel University
+          <div class="origin">
+            <span class="origin-tag">Where it started · age 9</span>
+            <p>I didn't know what soldering was, or which wire was positive or negative.
+              But I'd built an electric boat and wanted to control it remotely, so I opened up my
+              RC car, studied how its wires were connected, and copied that into the boat. It worked.
+              I was growing up in the countryside in Pakistan with no internet, so there was nobody to
+              ask and nothing to look up.</p>
+          </div>
+          <p>Today I'm an <strong>Electrical Engineering student</strong> at Drexel University
             (class of 2027) with a minor in Product Design — focused on the place where
             embedded hardware, robotics, and thoughtful product thinking meet.</p>
           <p>Originally from <strong>Lahore, Pakistan</strong>, I came to Drexel as a
-            first-generation international student. I've spent <strong>19 months at
+            first-generation international student. I've spent <strong>21 months at
             OPEX Corporation</strong> across co-op and research roles — building vision
             systems, running power studies, and designing an integrated conveyor scale on
             Beckhoff EtherCAT — and I'm the electrical lead on my senior design project,
@@ -579,7 +604,7 @@
             <span class="chip first">Celebration of Engineering 2025 · 1st</span>
             <span class="chip">NJIT Hackathon · 2nd (2025)</span>
           </div>
-          <div class="recog-title">Roles</div>
+          <div class="recog-title">Roles &amp; events</div>
           <div class="chips">
             <span class="chip">DragonHacks Hardware Track Lead</span>
             <span class="chip">Drexel Ambassador</span>
@@ -588,6 +613,7 @@
             <span class="chip">USGA Pre-Jr Senator</span>
             <span class="chip">PSA / ISU</span>
             <span class="chip">Spectra Founder</span>
+            <span class="chip">Viam Robot Sim Jam · NYC</span>
           </div>
         </div>
 
@@ -625,6 +651,7 @@
         <span><span class="em prop"><i></i></span>Proposal</span>
         <span><span class="em done"><i></i></span>Shipped</span>
         <span><span class="em brand"><i></i></span>Brand</span>
+        <span><span class="em study"><i></i></span>Design studio</span>
       </div>
 
       <div class="proj-grid">
@@ -731,6 +758,23 @@
 
         <div class="proj-card rv">
           <div class="proj-top">
+            <span class="em done"><i></i></span>
+            <span class="proj-status">Hackathon · Track 3 · NYC · Nov 2026</span>
+          </div>
+          <div class="proj-name">Viam × Intel Robot Hackathon</div>
+          <p class="proj-desc">
+            A robot-arm sorting project for Track 3, "Spot it, sort it", at the
+            <em>Robot Hackathon: Edge of Intelligence</em> — a two-day build in New York.
+            I went with two other Drexel students.
+          </p>
+          <div class="tags">
+            <span class="tag">Robot arm</span><span class="tag">Sorting</span>
+            <span class="tag">Viam</span>
+          </div>
+        </div>
+
+        <div class="proj-card rv">
+          <div class="proj-top">
             <span class="em prop"><i></i></span>
             <span class="proj-status">Proposal · element14 challenge</span>
           </div>
@@ -780,6 +824,26 @@
           </div>
         </div>
 
+        <div class="proj-card span2 rv">
+          <div class="proj-top">
+            <span class="em study"><i></i></span>
+            <span class="proj-status">Design studio · PROD 211 · Fall 2026</span>
+          </div>
+          <div class="proj-name">Interactive Lighting Fixture</div>
+          <p class="proj-desc">
+            My PROD 211 final project, where the electronics are part of the form instead of hidden
+            inside it. A mesh of <strong>Adafruit nOOds</strong> (flexible 12&nbsp;V LED filament) with metal
+            bead nodes, an S-curved stem, and a tilted pebble-shaped base that is 3D printed and
+            finished with spackle for texture, with a USB-C panel connector and a weighted cavity.
+            It's a bedside nightlight. The balance and movement come from mischer'traxler's
+            LeveL&nbsp;II light mobile, and the discipline from Dieter Rams and Braun.
+          </p>
+          <div class="tags">
+            <span class="tag">Adafruit nOOds</span><span class="tag">12 V LED filament</span>
+            <span class="tag">3D printing</span><span class="tag">Product design</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -794,7 +858,7 @@
     <div class="sec-body">
 
       <div class="exp-item rv">
-        <div class="exp-date"><b>Mar 2025 – Present</b>19 months</div>
+        <div class="exp-date"><b>Mar 2025 – Present</b>21 months</div>
         <div>
           <div class="exp-role">OPEX Corporation</div>
           <div class="exp-org">Moorestown, NJ · Industrial automation · Beckhoff TwinCAT / EtherCAT</div>
@@ -1068,11 +1132,10 @@
         <div class="rv">
           <h3 class="contact-h">Let's build<br>something.</h3>
           <p class="contact-p">
-            Open to co-op opportunities, hackathon collaborations, project
-            partnerships, and conversations about hardware, IoT, and product design.
+            I graduate in June 2027 and I'm looking for full-time work in hardware, robotics, and automation. I'm also up for hackathon collaborations, project partnerships, and conversations about hardware and product design.
             Also happy to connect with prospective international students.
           </p>
-          <p class="avail"><i class="led"></i>Available for co-op opportunities</p>
+          <p class="avail"><i class="led"></i>Open to full-time roles · from summer 2027</p>
         </div>
         <div class="clinks rv">
           <!-- ⚠️ Update these with your actual links! -->
