@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-color="braun" data-type="b" data-layout="grid">
+<html lang="en" data-color="braun" data-type="e" data-layout="grid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,6 +20,7 @@ html[data-color="dark"] { --bg:#0F151C; --panel:#161E27; --ink:#E8ECF0; --muted:
 html[data-type="a"] { --f-d:'Archivo',system-ui,sans-serif; --f-b:'Archivo',system-ui,sans-serif; --f-m:'IBM Plex Mono',ui-monospace,monospace; --h-w:800; --h-ls:-.035em; }
 html[data-type="b"] { --f-d:'JetBrains Mono',ui-monospace,monospace; --f-b:'JetBrains Mono',ui-monospace,monospace; --f-m:'JetBrains Mono',ui-monospace,monospace; --h-w:700; --h-ls:-.04em; }
 html[data-type="c"] { --f-d:'Inter',system-ui,sans-serif; --f-b:'Inter',system-ui,sans-serif; --f-m:'IBM Plex Mono',ui-monospace,monospace; --h-w:600; --h-ls:-.03em; }
+html[data-type="e"] { --f-d:'JetBrains Mono',ui-monospace,monospace; --f-b:'Inter',system-ui,sans-serif; --f-m:'JetBrains Mono',ui-monospace,monospace; --h-w:700; --h-ls:-.045em; }
 html[data-type="d"] { --f-d:'Space Grotesk',system-ui,sans-serif; --f-b:'Space Grotesk',system-ui,sans-serif; --f-m:'Space Mono',ui-monospace,monospace; --h-w:700; --h-ls:-.03em; }
 
 * { box-sizing: border-box; }
@@ -38,12 +39,16 @@ a { color:inherit; }
 .bar { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom:1px solid var(--line); }
 .bar .wrap { display:flex; align-items:center; gap:1rem; height:60px; }
-.logo { font-family:var(--f-d); font-weight:var(--h-w); font-size:1.15rem; letter-spacing:var(--h-ls); text-decoration:none; display:flex; align-items:center; gap:.45rem; }
+.logo { font-family:var(--f-d); font-weight:800; font-size:1.08rem; letter-spacing:-.01em; text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; }
+.logo i { width:9px; height:9px; border-radius:50%; background:var(--acc); display:block; }
 .led { width:8px; height:8px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent); animation: pulse 3s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity:.45; } }
-.nav { display:flex; gap:1.4rem; margin-left:1.5rem; font-family:var(--f-m); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
-.nav a { text-decoration:none; color:var(--muted); padding:.3rem 0; border-bottom:2px solid transparent; }
-.nav a:hover, .nav a.on { color:var(--ink); border-color:var(--acc); }
+.nav { display:flex; gap:1.6rem; list-style:none; margin:0 0 0 2rem; padding:0; }
+.nav a { font-family:var(--f-m); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--muted);
+  display:inline-flex; align-items:center; gap:.45rem; transition:color .2s; }
+.nav a::before { content:''; width:6px; height:6px; border-radius:50%; border:1px solid var(--muted); transition:background .2s, border-color .2s; }
+.nav a:hover, .nav a.on { color:var(--ink); }
+.nav a.on::before { background:var(--acc); border-color:var(--acc); }
 .bar .tools { margin-left:auto; display:flex; align-items:center; gap:.55rem; }
 .key { font-family:var(--f-m); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; cursor:pointer;
   border:1px solid var(--ink); background:var(--panel); color:var(--ink); padding:.55rem .8rem; border-radius:4px;
@@ -87,6 +92,27 @@ html[data-color="dark"] .switch i { transform: translateX(20px); background:var(
 .readout b { display:block; font-family:var(--f-m); font-size:1.35rem; font-weight:600; letter-spacing:.02em; }
 .readout span { font-family:var(--f-m); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
 .readout div:first-child b { color:var(--acc); }
+
+
+/* ── still hero; the page slides over it ── */
+.hero { position:sticky; top:60px; height:calc(100svh - 60px); min-height:520px; z-index:0; overflow:hidden; background:#111; color:#F4F2EE; }
+.hero-img, .hero-img img { position:absolute; inset:0; width:100%; height:100%; }
+.hero-img img { object-fit:cover; object-position:62% 30%; transform-origin:62% 30%; will-change:transform; }
+.hero::after { content:''; position:absolute; inset:0; background:
+  linear-gradient(90deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.35) 48%, rgba(10,10,10,0) 70%),
+  linear-gradient(0deg, rgba(10,10,10,.55) 0%, transparent 45%); }
+.hero-txt { position:absolute; left:0; right:0; bottom:9vh; z-index:2; }
+.hero .role { color:rgba(244,242,238,.78); margin:0 0 .8rem; }
+.hero .name { color:#F4F2EE; }
+.hero .line { color:rgba(244,242,238,.9); max-width:34ch; margin-top:1.1rem; font-size:1.15rem; }
+.hero-cta { display:flex; gap:.6rem; margin-top:1.6rem; flex-wrap:wrap; }
+.key.ghost { background:transparent; color:#F4F2EE; border-color:#F4F2EE; box-shadow:0 3px 0 #F4F2EE; }
+.key.ghost:hover { background:rgba(255,255,255,.1); }
+.scroll-cue { position:absolute; right:1.5rem; bottom:1.5rem; z-index:2; font-family:var(--f-m); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,242,238,.7); writing-mode:vertical-rl; }
+.over { position:relative; z-index:1; background:var(--bg); border-radius:16px 16px 0 0; box-shadow:0 -24px 48px -12px rgba(0,0,0,.35); transition: background .35s; }
+.spec { padding:1.6rem 0 0; }
+.spec .readout { margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; }
+.sec:first-of-type { border-top:0; }
 
 /* ── sections ── */
 .sec { padding:4.5rem 0; border-top:1px solid var(--line); }
@@ -190,6 +216,31 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
 .foot h2 { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:clamp(2rem,4.5vw,3.4rem); margin:0 0 1.2rem; }
 .foot .row { display:flex; gap:.7rem; flex-wrap:wrap; }
 
+
+/* experience */
+.grp { font-family:var(--f-m); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:500; margin:2.2rem 0 1rem; }
+.org { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.5rem 1.6rem; margin-bottom:1rem; }
+.org-hd { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+.org h4, .lead h4 { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:1.3rem; margin:0; }
+.org-hd p { margin:.25rem 0 0; color:var(--muted); font-size:.92rem; }
+.when { font-family:var(--f-m); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.roles { list-style:none; margin:1.3rem 0 0; padding:0; border-left:1px solid var(--line); }
+.roles > li { display:grid; grid-template-columns:170px 1fr; gap:1.2rem; position:relative; padding:0 0 1.3rem 1.3rem; }
+.roles > li::before { content:''; position:absolute; left:-5px; top:.35rem; width:9px; height:9px; border-radius:50%; background:var(--bg); border:1px solid var(--muted); }
+.roles > li:first-child::before { background:var(--acc); border-color:var(--acc); }
+.roles h5 { margin:0 0 .3rem; font-size:1rem; font-weight:600; }
+.roles h5 em { font-style:normal; font-family:var(--f-m); font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc); border:1px solid var(--acc); border-radius:3px; padding:.1rem .35rem; margin-left:.4rem; vertical-align:2px; }
+.roles ul, .flat { margin:0; padding:0; list-style:none; }
+.roles ul li, .flat li { position:relative; padding-left:1.1rem; margin:.3rem 0; font-size:.95rem; }
+.roles ul li::before, .flat li::before { content:''; position:absolute; left:0; top:.62em; width:5px; height:5px; background:var(--muted); border-radius:1px; }
+.flat { margin-top:1rem; }
+.lead { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.lead article { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.3rem 1.4rem; transition:transform .25s var(--ease); }
+.lead article:hover { transform:translateY(-3px); }
+.lead h4 { font-size:1.08rem; margin:.5rem 0 .4rem; }
+.lead p { margin:0; color:var(--muted); font-size:.93rem; }
+.lead article:first-child { border-color:var(--acc); }
+
 /* ── lab control panel ── */
 .lab { position:fixed; right:16px; bottom:16px; z-index:80; width:268px; background:#1A1A1A; color:#EDEDED; border-radius:10px;
   font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase;
@@ -207,7 +258,12 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
 .seg button[aria-pressed="true"] { background:#FF4F1A; color:#111; box-shadow: 0 2px 0 #8A2A0D; }
 .lab .hint { color:#8C8C8C; text-transform:none; letter-spacing:.02em; font-size:.7rem; line-height:1.4; }
 
+@media (max-width: 1000px) { .lead { grid-template-columns:1fr 1fr; } }
 @media (max-width: 860px) {
+  .spec .readout { grid-template-columns:1fr 1fr; }
+  .scroll-cue { display:none; }
+  .hero::after { background: linear-gradient(0deg, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 55%, rgba(10,10,10,.1) 100%); }
+  .hero-img img { object-position:68% 30%; }
   .nav { display:none; }
   .intro { grid-template-columns:1fr; gap:1.2rem; }
   .reel { aspect-ratio: 4/3; }
@@ -215,7 +271,8 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
   html[data-layout="stack"] .proj:nth-child(even) .media { order:0; }
   html[data-layout="stack"] .proj .body { padding:1.3rem 1.4rem 1.5rem; }
   html[data-layout="grid"] .projects { grid-template-columns:1fr 1fr; }
-  .svr, .story, .exp > div { grid-template-columns:1fr; gap:.6rem; }
+  .svr, .story, .exp > div, .roles > li { grid-template-columns:1fr; gap:.4rem; }
+  .lead { grid-template-columns:1fr; }
   .lab { left:auto; right:12px; width:240px; bottom:12px; }
 }
 @media (max-width: 560px) {
@@ -238,10 +295,11 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top"><i class="led"></i>Bilal</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#work">Work</a><a href="#sim">Sim vs real</a><a href="#story">Story</a><a href="#experience">Experience</a>
-    </nav>
+    <a class="logo" href="#top">Bilal<i></i></a>
+    <ul class="nav" aria-label="Sections">
+      <li><a href="#work">Work</a></li><li><a href="#sim">Sim vs real</a></li><li><a href="#story">Story</a></li>
+      <li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
     <div class="tools">
       <button class="switch" id="theme" role="switch" aria-checked="false" title="Light / dark"><i></i><span>Dark mode</span></button>
       <a class="key email" href="mailto:mb4399@drexel.edu" data-copy="mb4399@drexel.edu" aria-label="Copy email address">Email</a>
@@ -252,26 +310,26 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <div class="reel" aria-label="Builds, playing in turn">
-        <figure class="slide on" data-cap="PulseBot"><img src="../img/pulsebot-hero.webp" alt="PulseBot" style="object-position:50% 58%"></figure><figure class="slide" data-cap="Spot it, sort it"><img src="../img/viam-cell.webp" alt="Spot it, sort it" style="object-position:60% 45%"></figure><figure class="slide" data-cap="Tether"><img src="../img/tether-firstlight.webp" alt="Tether" style="object-position:50% 40%"></figure><figure class="slide" data-cap="REACH · Gazebo"><img src="../img/reach-gazebo.webp" alt="REACH · Gazebo" style="object-position:50% 50%"></figure><figure class="slide" data-cap="Plant Pal V2"><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal V2" style="object-position:55% 45%"></figure><figure class="slide" data-cap="Plant Pal V2.1 PCB"><img src="../img/plantpal-v21-pcb.webp" alt="Plant Pal V2.1 PCB" style="object-position:50% 50%"></figure>
-        <div class="ticks"></div>
-        <div class="hud"><span class="rec"><i></i><span class="cap"></span></span><span class="note">Stills for now · video clips go here</span></div>
-      </div>
-      <div class="intro">
-        <div>
-          <h1 class="name">Bilal<em>.</em></h1>
-          <p class="role">Electrical &amp; robotics engineer · Drexel ’27</p>
-        </div>
-        <div>
-          <p class="line">I build robots and the power systems that run them, and I design how they look.</p>
-          <div class="readout" aria-label="Summary">
-            <div><b>04</b><span>Top awards</span></div>
-            <div><b>21</b><span>Months at OPEX</span></div>
-            <div><b>11</b><span>Builds</span></div>
-          </div>
-        </div>
-      </div>
+    <picture class="hero-img">
+      <source media="(max-width: 700px)" srcset="../img/hero-me-sm.webp">
+      <img src="../img/hero-me.webp" alt="Bilal soldering PulseBot's electronics at a hackathon bench covered in parts and wire">
+    </picture>
+    <div class="hero-txt wrap">
+      <p class="role">Electrical &amp; robotics engineer · Drexel ’27</p>
+      <h1 class="name">Bilal<em>.</em></h1>
+      <p class="line">I build robots and the power systems that run them, and I design how they look.</p>
+      <div class="hero-cta"><a class="key hot" href="#work">See the work</a><a class="key ghost" href="#" data-pending>Resume</a></div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true">Scroll</span>
+  </section>
+
+  <div class="over">
+  <section class="spec">
+    <div class="wrap readout" aria-label="Summary">
+      <div><b>04</b><span>Top awards</span></div>
+      <div><b>21</b><span>Months at OPEX</span></div>
+      <div><b>07</b><span>Featured builds</span></div>
+      <div><b>01</b><span>Hardware track hosted</span></div>
     </div>
   </section>
 
@@ -393,12 +451,41 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
   <section class="sec" id="experience">
     <div class="wrap">
       <div class="sec-hd"><span class="ix">03</span><h2>Experience</h2></div>
-      <div class="exp">
-        <div><span class="when">Oct 2026 – now</span><div><h3>Research Intern · OPEX Corporation</h3><p>Electrical design and PLC program for an integrated conveyor weighing system on Beckhoff EtherCAT.</p></div></div>
-        <div><span class="when">Mar – Sep 2026</span><div><h3>Electrical Engineer Co-op · OPEX</h3><p>A low-cost smart camera with classical vision, a scanner-cabinet power study, and an ESP32 LED controller proposal.</p></div></div>
-        <div><span class="when">Oct 2025 – Mar 2026</span><div><h3>Research Intern · OPEX</h3><p>EtherCAT feasibility and cost analysis for custom slave boards.</p></div></div>
-        <div><span class="when">Mar – Sep 2025</span><div><h3>Electrical Engineer Co-op · OPEX</h3><p>Beckhoff EtherCAT networks, PLCs, I/O, power distribution and motor control.</p></div></div>
-        <div><span class="when">Sep 2023 – Mar 2024</span><div><h3>Manufacturing Engineer Co-op · Davlyn</h3><p>Die modeling in Inventor and a PLC encoder attachment for heat-treat speed control.</p></div></div>
+
+      <h3 class="grp">Industry</h3>
+      <div class="org">
+        <div class="org-hd"><div><h4>OPEX Corporation</h4><p>Moorestown, NJ · Industrial automation · Beckhoff TwinCAT and EtherCAT</p></div><span class="when">Mar 2025 – now · 21 months</span></div>
+        <ol class="roles">
+          <li><span class="when">Oct 2026 – now</span><div><h5>Research Intern <em>Current</em></h5><ul>
+            <li>Electrical engineering on an integrated weighing system for a conveyor: wired and brought up the bench prototype on a Beckhoff EtherCAT load-cell stack, then calibrated and tested it on a machine</li>
+            <li>Wrote the TwinCAT 3 PLC program for stability detection, auto-tare and weight capture; the software team integrates against it</li>
+            <li>Planned my own scope as an epic: BOM, power study, harness design, calibration procedure and retrofit kit</li></ul></div></li>
+          <li><span class="when">Mar – Sep 2026</span><div><h5>Electrical Engineer Co-op</h5><ul>
+            <li>Built a low-cost smart camera for conveyor item detection with classical vision, covering camera firmware, detection testing, lighting experiments and PLC integration</li>
+            <li>Ran a power study for a multi-scanner cabinet, measuring continuous and inrush current with an oscilloscope and current probe to size a shared supply and breaker protection</li>
+            <li>Proposed an ESP32 controller that drives a remote LED strip from PLC outputs, so the controls team needs no new protocol</li></ul></div></li>
+          <li><span class="when">Oct 2025 – Mar 2026</span><div><h5>Research Intern</h5><ul>
+            <li>Explored EtherCAT for in-house use, including feasibility and cost analysis of custom slave boards</li></ul></div></li>
+          <li><span class="when">Mar – Sep 2025</span><div><h5>Electrical Engineer Co-op</h5><ul>
+            <li>Configured Beckhoff EtherCAT networks to integrate sensors and actuators across the system</li>
+            <li>Hands-on controls and panel work: PLCs, I/O modules, power distribution, servo and motor control, PCB design</li></ul></div></li>
+        </ol>
+      </div>
+      <div class="org">
+        <div class="org-hd"><div><h4>Davlyn Manufacturing</h4><p>Spring City, PA · Manufacturing Engineer Co-op</p></div><span class="when">Sep 2023 – Mar 2024</span></div>
+        <ul class="flat">
+          <li>Modeled dies in Autodesk Inventor, streamlining replacements and reducing production downtime</li>
+          <li>Designed an encoder attachment with an Allen-Bradley PLC for precise speed control of heat-treat cylinders</li></ul>
+      </div>
+
+      <h3 class="grp">Leadership &amp; community</h3>
+      <div class="lead">
+        <article><span class="when">DragonHacks</span><h4>Hardware Track Lead</h4><p>Hosting the hardware track at Drexel's hackathon: the parts, the space and the help hardware teams need to finish a working build in a weekend.</p></article>
+        <article><span class="when">Bambu Lab · 2026 cohort</span><h4>School Ambassador</h4><p>Demos and workshops that help students bring 3D printing into their engineering projects.</p></article>
+        <article><span class="when">Drexel University · past</span><h4>Student Ambassador</h4><p>Represented Drexel to prospective students, guiding international and Pakistani students through applications, visas and settling in.</p></article>
+        <article><span class="when">Pakistan</span><h4>Charity founder</h4><p>A small charity back home that supports students in need, alongside mentoring students through admissions.</p></article>
+        <article><span class="when">Drexel USGA · past</span><h4>Pre-Junior Senator</h4><p>Represented my class in Drexel's undergraduate student government.</p></article>
+        <article><span class="when">IEEE · PSA · ISU</span><h4>Member</h4><p>Active in IEEE, and previously in the Pakistan Student Association and the International Student Union.</p></article>
       </div>
     </div>
   </section>
@@ -414,6 +501,7 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <aside class="lab" aria-label="Design lab controls">
@@ -421,12 +509,12 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
   <div class="rows">
     <div><div class="lbl"><span>Color</span></div><div class="seg">
       <button data-k="color" data-v="braun">Braun</button><button data-k="color" data-v="te">TE</button><button data-k="color" data-v="dark">Dark</button></div></div>
-    <div><div class="lbl"><span>Type</span><span>A · B · C · D</span></div><div class="seg">
+    <div><div class="lbl"><span>Type</span><span>A–E</span></div><div class="seg">
       <button data-k="type" data-v="a" title="Archivo + Plex Mono">A</button><button data-k="type" data-v="b" title="JetBrains Mono">B</button>
-      <button data-k="type" data-v="c" title="Inter + Plex Mono">C</button><button data-k="type" data-v="d" title="Space Grotesk + Space Mono">D</button></div></div>
+      <button data-k="type" data-v="c" title="Inter + Plex Mono">C</button><button data-k="type" data-v="d" title="Space Grotesk + Space Mono">D</button><button data-k="type" data-v="e" title="JetBrains Mono headings + Inter text">E</button></div></div>
     <div><div class="lbl"><span>Projects</span></div><div class="seg">
       <button data-k="layout" data-v="stack">Stack</button><button data-k="layout" data-v="grid">Grid</button></div></div>
-    <p class="hint">A Archivo + Plex Mono · B JetBrains Mono · C Inter · D Space Grotesk + Mono. Your pick is saved in the link, so you can send me a combo.</p>
+    <p class="hint">A Archivo + Plex · B all mono · C Inter · D Space · E mono headings + Inter text. Your pick is saved in the link, so you can send me a combo.</p>
   </div>
 </aside>
 <div class="toast" role="status" aria-live="polite"></div>
@@ -437,7 +525,7 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
                   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
   const q = new URLSearchParams(location.search);
   const state = { color: q.get('color') || store.get('lab-color') || 'braun',
-                  type:  q.get('type')  || store.get('lab-type')  || 'b',
+                  type:  q.get('type')  || store.get('lab-type')  || 'e',
                   layout:q.get('layout')|| store.get('lab-layout')|| 'grid' };
   let lastLight = state.color === 'dark' ? 'braun' : state.color;
   function apply() {
@@ -478,29 +566,18 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
     cards.forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.cats.split(' ').includes(f)));
   }));
 
-  // reel
-  const reel = document.querySelector('.reel'), slides = [...reel.querySelectorAll('.slide')];
-  const ticks = reel.querySelector('.ticks'), cap = reel.querySelector('.cap');
-  slides.forEach(() => ticks.insertAdjacentHTML('beforeend', '<b><i></i></b>'));
-  const bars = [...ticks.querySelectorAll('i')];
-  const DUR = 4500, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, t0 = performance.now(), paused = false;
-  function show(n) {
-    slides[i].classList.remove('on'); bars[i].style.width = '100%';
-    i = (n + slides.length) % slides.length; if (i === 0) bars.forEach(b => b.style.width = '0');
-    const s = slides[i]; void s.offsetWidth; s.classList.add('on'); cap.textContent = s.dataset.cap; t0 = performance.now();
+  // hero: ease back and dim slightly as the page covers it
+  const himg = document.querySelector('.hero-img img'), hero = document.querySelector('.hero');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function heroFx() {
+    const p = Math.min(1, scrollY / hero.offsetHeight);
+    if (!calm) himg.style.transform = 'scale(' + (1 + p * 0.06) + ')';
+    himg.style.filter = 'brightness(' + (1 - p * 0.45) + ')';
   }
-  function tick(now) {
-    if (!paused && !reduce) { const p = (now - t0) / DUR; bars[i].style.width = Math.min(100, p * 100) + '%'; if (p >= 1) show(i + 1); }
-    else t0 = now - (parseFloat(bars[i].style.width) || 0) / 100 * DUR;
-    requestAnimationFrame(tick);
-  }
-  reel.addEventListener('pointerenter', () => paused = true);
-  reel.addEventListener('pointerleave', () => paused = false);
-  cap.textContent = slides[0].dataset.cap; requestAnimationFrame(tick);
+  addEventListener('scroll', heroFx, { passive: true }); heroFx();
 
   // nav state
-  const secs = [...document.querySelectorAll('main section[id]')], navs = document.querySelectorAll('.nav a');
+  const secs = [...document.querySelectorAll('main section[id]')].filter(x => x.id !== 'top'), navs = document.querySelectorAll('.nav a');
   addEventListener('scroll', () => {
     let cur = ''; secs.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
     navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
