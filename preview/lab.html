@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-color="braun" data-type="a" data-layout="stack">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bilal · Design lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+:root { --r: 6px; --ease: cubic-bezier(.2,.7,.2,1); }
+/* ── color moods ── */
+html[data-color="braun"] { --bg:#EFEDE8; --panel:#F7F5F1; --ink:#22211F; --muted:#66635D; --line:#D8D4CC; --acc:#E8540C; --acc-ink:#fff;
+  --c-rob:#E8540C; --c-ele:#22211F; --c-pro:#8A857C; --shadow: 0 2px 0 #CFCAC1; }
+html[data-color="te"] { --bg:#E3E4E5; --panel:#F3F3F2; --ink:#0F0F0F; --muted:#55585C; --line:#C7C9CB; --acc:#FF4F1A; --acc-ink:#fff;
+  --c-rob:#FF4F1A; --c-ele:#2F6BFF; --c-pro:#E0A800; --shadow: 0 2px 0 #B9BBBE; }
+html[data-color="dark"] { --bg:#0F151C; --panel:#161E27; --ink:#E8ECF0; --muted:#96A2AE; --line:#26313D; --acc:#FF7A3D; --acc-ink:#10151B;
+  --c-rob:#FF7A3D; --c-ele:#6FA8FF; --c-pro:#E7C35A; --shadow: 0 2px 0 #070A0E; color-scheme: dark; }
+/* ── typography sets ── */
+html[data-type="a"] { --f-d:'Archivo',system-ui,sans-serif; --f-b:'Archivo',system-ui,sans-serif; --f-m:'IBM Plex Mono',ui-monospace,monospace; --h-w:800; --h-ls:-.035em; }
+html[data-type="b"] { --f-d:'JetBrains Mono',ui-monospace,monospace; --f-b:'JetBrains Mono',ui-monospace,monospace; --f-m:'JetBrains Mono',ui-monospace,monospace; --h-w:700; --h-ls:-.04em; }
+html[data-type="c"] { --f-d:'Inter',system-ui,sans-serif; --f-b:'Inter',system-ui,sans-serif; --f-m:'IBM Plex Mono',ui-monospace,monospace; --h-w:600; --h-ls:-.03em; }
+html[data-type="d"] { --f-d:'Space Grotesk',system-ui,sans-serif; --f-b:'Space Grotesk',system-ui,sans-serif; --f-m:'Space Mono',ui-monospace,monospace; --h-w:700; --h-ls:-.03em; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-b); font-size:17px; line-height:1.55;
+  transition: background .35s, color .35s; -webkit-font-smoothing: antialiased; }
+img { max-width:100%; display:block; }
+a { color:inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 3px; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--bg); padding:.5rem .8rem; z-index:100; }
+.skip:focus { left:8px; }
+.mono { font-family:var(--f-m); }
+.wrap { max-width:1120px; margin:0 auto; padding:0 1.5rem; }
+
+/* ── pinned bar ── */
+.bar { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom:1px solid var(--line); }
+.bar .wrap { display:flex; align-items:center; gap:1rem; height:60px; }
+.logo { font-family:var(--f-d); font-weight:var(--h-w); font-size:1.15rem; letter-spacing:var(--h-ls); text-decoration:none; display:flex; align-items:center; gap:.45rem; }
+.led { width:8px; height:8px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent); animation: pulse 3s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.45; } }
+.nav { display:flex; gap:1.4rem; margin-left:1.5rem; font-family:var(--f-m); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+.nav a { text-decoration:none; color:var(--muted); padding:.3rem 0; border-bottom:2px solid transparent; }
+.nav a:hover, .nav a.on { color:var(--ink); border-color:var(--acc); }
+.bar .tools { margin-left:auto; display:flex; align-items:center; gap:.55rem; }
+.key { font-family:var(--f-m); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; cursor:pointer;
+  border:1px solid var(--ink); background:var(--panel); color:var(--ink); padding:.55rem .8rem; border-radius:4px;
+  box-shadow: 0 3px 0 var(--ink); transform: translateY(-1px); transition: transform .08s, box-shadow .08s, background .2s; }
+.key:hover { background:var(--bg); }
+.key:active, .key.down { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.key.hot { background:var(--acc); border-color:var(--acc); color:var(--acc-ink); box-shadow:0 3px 0 color-mix(in srgb, var(--acc) 55%, #000); }
+.key.hot:active { box-shadow: 0 0 0 transparent; }
+.switch { width:46px; height:26px; border-radius:13px; border:1px solid var(--ink); background:var(--panel); position:relative; cursor:pointer; padding:0; }
+.switch i { position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--ink); transition: transform .22s var(--ease); }
+html[data-color="dark"] .switch i { transform: translateX(20px); background:var(--acc); }
+.switch span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); opacity:0; background:var(--ink); color:var(--bg);
+  font-family:var(--f-m); font-size:.75rem; letter-spacing:.08em; padding:.6rem .9rem; border-radius:4px; transition:.25s; z-index:90; pointer-events:none; }
+.toast.on { opacity:1; transform:translate(-50%,0); }
+
+/* ── hero ── */
+.hero { padding:1.5rem 0 3.5rem; }
+.reel { position:relative; aspect-ratio: 16/8; max-height: 58vh; width:100%; border-radius:var(--r); overflow:hidden; background:#111; border:1px solid var(--line); }
+.reel .slide { position:absolute; inset:0; margin:0; opacity:0; transition: opacity 1s ease; }
+.reel .slide.on { opacity:1; }
+.reel img { width:100%; height:100%; object-fit:cover; }
+.reel .slide.on img { animation: kb 5.5s linear forwards; }
+@keyframes kb { from { transform:scale(1); } to { transform:scale(1.07); } }
+.hud { position:absolute; inset:auto 0 0 0; display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem;
+  font-family:var(--f-m); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.55)); }
+.hud .rec { display:flex; align-items:center; gap:.45rem; }
+.hud .rec i { width:7px; height:7px; border-radius:50%; background:#ff3b30; animation: pulse 1.4s infinite; }
+.hud .note { opacity:.7; }
+.ticks { position:absolute; top:.9rem; left:1rem; right:1rem; display:flex; gap:4px; }
+.ticks b { flex:1; height:2px; background:rgba(255,255,255,.3); overflow:hidden; }
+.ticks b i { display:block; height:100%; width:0; background:#fff; }
+.intro { display:grid; grid-template-columns: 1.3fr 1fr; gap:2.5rem; margin-top:2.2rem; align-items:end; }
+.name { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:clamp(2.8rem, 7vw, 5.4rem); line-height:.95; margin:0; }
+.name em { font-style:normal; color:var(--acc); }
+.role { font-family:var(--f-m); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:.9rem 0 0; }
+.line { font-size:1.2rem; line-height:1.45; margin:0; max-width:30ch; }
+.readout { display:flex; gap:.6rem; margin-top:1.5rem; flex-wrap:wrap; }
+.readout div { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:.55rem .75rem; min-width:96px; }
+.readout b { display:block; font-family:var(--f-m); font-size:1.35rem; font-weight:600; letter-spacing:.02em; }
+.readout span { font-family:var(--f-m); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.readout div:first-child b { color:var(--acc); }
+
+/* ── sections ── */
+.sec { padding:4.5rem 0; border-top:1px solid var(--line); }
+.sec-hd { display:flex; align-items:baseline; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+.sec-hd .ix { font-family:var(--f-m); font-size:.72rem; color:var(--acc); letter-spacing:.1em; }
+.sec-hd h2 { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:clamp(1.8rem, 3.6vw, 2.6rem); margin:0; }
+.filters { margin-left:auto; display:flex; gap:.4rem; flex-wrap:wrap; }
+.chip { font-family:var(--f-m); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+  border:1px solid var(--line); background:var(--panel); color:var(--muted); padding:.45rem .7rem; border-radius:20px; transition:.15s; }
+.chip:hover { color:var(--ink); border-color:var(--ink); }
+.chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.chip .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:.4rem; vertical-align:1px; }
+
+/* projects: shared */
+.proj { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  transition: transform .25s var(--ease), box-shadow .25s; }
+.proj.hide { display:none; }
+.proj .media { display:block; background:#111; overflow:hidden; }
+.proj .media img { width:100%; height:100%; object-fit:cover; transition: transform .6s var(--ease); }
+.proj:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); }
+.proj:hover .media img { transform: scale(1.03); }
+.proj .body { padding:1.3rem 1.4rem 1.4rem; }
+.meta { display:flex; align-items:center; gap:.7rem; font-family:var(--f-m); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.no { border:1px solid var(--line); padding:.15rem .4rem; border-radius:3px; }
+.badge { display:inline-flex; align-items:center; gap:.4rem; }
+.badge i { width:7px; height:7px; border-radius:50%; background:var(--muted); }
+.badge.first i { background:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent); }
+.badge.first { color:var(--ink); }
+.badge.wip i { background:#3BB273; animation:pulse 2s infinite; }
+.proj h3 { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:1.65rem; margin:.7rem 0 0; line-height:1.1; }
+.kind { color:var(--muted); margin:.2rem 0 .8rem; font-size:.95rem; }
+.pts { margin:0; padding:0; list-style:none; }
+.pts li { position:relative; padding-left:1.1rem; margin:.35rem 0; font-size:.97rem; }
+.pts li::before { content:''; position:absolute; left:0; top:.62em; width:6px; height:6px; background:var(--acc); border-radius:1px; }
+.tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:1rem; }
+.tags span { font-family:var(--f-m); font-size:.64rem; letter-spacing:.06em; border:1px solid var(--line); border-radius:3px; padding:.2rem .45rem; color:var(--muted); }
+.links { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.1rem; font-family:var(--f-m); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+.lk { text-decoration:none; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:2px; }
+.lk:hover { color:var(--ink); border-color:var(--ink); }
+.lk.primary { color:var(--acc); border-color:var(--acc); }
+
+/* layout: stack (Steven-style) */
+html[data-layout="stack"] .projects { display:grid; gap:1.6rem; }
+html[data-layout="stack"] .proj { display:grid; grid-template-columns: 1.15fr 1fr; }
+html[data-layout="stack"] .proj .media { aspect-ratio: 4/3; height:100%; }
+html[data-layout="stack"] .proj .body { padding:2rem 2.1rem; align-self:center; }
+html[data-layout="stack"] .proj:nth-child(even) .media { order:2; }
+/* layout: grid */
+html[data-layout="grid"] .projects { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.1rem; }
+html[data-layout="grid"] .proj .media { aspect-ratio: 4/3; }
+html[data-layout="grid"] .proj h3 { font-size:1.3rem; }
+html[data-layout="grid"] .pts li:nth-child(n+3) { display:none; }
+html[data-layout="grid"] .tags { display:none; }
+html[data-layout="grid"] .proj:first-child { grid-column: span 2; }
+html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
+
+/* category colors (TE mood shows them most) */
+.proj[data-cats~="robotics"] .no { border-color: var(--c-rob); color: var(--c-rob); }
+.proj[data-cats^="electronics"] .no { border-color: var(--c-ele); color: var(--c-ele); }
+.proj[data-cats^="product"] .no { border-color: var(--c-pro); color: var(--c-pro); }
+
+/* sim vs real */
+.svr { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.svr figure { margin:0; position:relative; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); aspect-ratio:16/10; background:var(--panel); }
+.svr img { width:100%; height:100%; object-fit:cover; }
+.svr figcaption { position:absolute; top:.7rem; left:.7rem; font-family:var(--f-m); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase;
+  background:var(--ink); color:var(--bg); padding:.3rem .5rem; border-radius:3px; }
+.svr .empty { display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--line) 60%, transparent) 10px 11px), var(--panel); }
+.svr .empty p { font-family:var(--f-m); font-size:.78rem; color:var(--muted); letter-spacing:.04em; max-width:28ch; }
+.svr-note { color:var(--muted); margin:1rem 0 0; font-size:.95rem; max-width:62ch; }
+
+/* story + experience */
+.story { display:grid; grid-template-columns: 220px 1fr; gap:2.5rem; }
+.story .tag { font-family:var(--f-m); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); }
+.story p { font-size:1.12rem; margin:0 0 1rem; max-width:60ch; }
+.story p.big { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.25; }
+.exp { display:grid; gap:0; }
+.exp > div { display:grid; grid-template-columns: 200px 1fr; gap:2rem; padding:1.3rem 0; border-bottom:1px solid var(--line); }
+.exp .when { font-family:var(--f-m); font-size:.72rem; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+.exp h3 { margin:0; font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:1.2rem; }
+.exp p { margin:.3rem 0 0; color:var(--muted); font-size:.97rem; }
+.foot { padding:4rem 0 7rem; border-top:1px solid var(--line); }
+.foot h2 { font-family:var(--f-d); font-weight:var(--h-w); letter-spacing:var(--h-ls); font-size:clamp(2rem,4.5vw,3.4rem); margin:0 0 1.2rem; }
+.foot .row { display:flex; gap:.7rem; flex-wrap:wrap; }
+
+/* ── lab control panel ── */
+.lab { position:fixed; right:16px; bottom:16px; z-index:80; width:268px; background:#1A1A1A; color:#EDEDED; border-radius:10px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase;
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); }
+.lab header { display:flex; align-items:center; justify-content:space-between; padding:.7rem .85rem; border-bottom:1px solid #2C2C2C; cursor:pointer; }
+.lab header b { display:flex; align-items:center; gap:.45rem; font-weight:600; }
+.lab header b i { width:7px; height:7px; border-radius:50%; background:#FF4F1A; box-shadow:0 0 6px #FF4F1A; }
+.lab .rows { padding:.5rem .85rem .85rem; display:grid; gap:.7rem; }
+.lab.min .rows { display:none; }
+.lab .lbl { color:#8C8C8C; margin-bottom:.35rem; display:flex; justify-content:space-between; }
+.seg { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; }
+.seg button { font:inherit; letter-spacing:.08em; color:#D6D6D6; background:#2A2A2A; border:0; border-radius:4px; padding:.55rem 0; cursor:pointer;
+  box-shadow: 0 2px 0 #0B0B0B, inset 0 1px 0 rgba(255,255,255,.07); transition: transform .06s, box-shadow .06s; }
+.seg button:active { transform: translateY(2px); box-shadow:none; }
+.seg button[aria-pressed="true"] { background:#FF4F1A; color:#111; box-shadow: 0 2px 0 #8A2A0D; }
+.lab .hint { color:#8C8C8C; text-transform:none; letter-spacing:.02em; font-size:.7rem; line-height:1.4; }
+
+@media (max-width: 860px) {
+  .nav { display:none; }
+  .intro { grid-template-columns:1fr; gap:1.2rem; }
+  .reel { aspect-ratio: 4/3; }
+  html[data-layout="stack"] .proj { grid-template-columns:1fr; }
+  html[data-layout="stack"] .proj:nth-child(even) .media { order:0; }
+  html[data-layout="stack"] .proj .body { padding:1.3rem 1.4rem 1.5rem; }
+  html[data-layout="grid"] .projects { grid-template-columns:1fr 1fr; }
+  .svr, .story, .exp > div { grid-template-columns:1fr; gap:.6rem; }
+  .lab { left:auto; right:12px; width:240px; bottom:12px; }
+}
+@media (max-width: 560px) {
+  .bar .key.email { font-size:0; padding:.55rem .7rem; }
+  .bar .key.email::before { content:'@'; font-size:.8rem; }
+  .hud .note { display:none; }
+  .lab .hint { display:none; }
+  html[data-layout="grid"] .projects { grid-template-columns:1fr; }
+  html[data-layout="grid"] .proj:first-child { grid-column:auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  html { scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><i class="led"></i>Bilal</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#sim">Sim vs real</a><a href="#story">Story</a><a href="#experience">Experience</a>
+    </nav>
+    <div class="tools">
+      <button class="switch" id="theme" role="switch" aria-checked="false" title="Light / dark"><i></i><span>Dark mode</span></button>
+      <a class="key email" href="mailto:mb4399@drexel.edu" data-copy="mb4399@drexel.edu" aria-label="Copy email address">Email</a>
+      <a class="key hot" href="#" data-pending>Resume</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="reel" aria-label="Builds, playing in turn">
+        <figure class="slide on" data-cap="PulseBot"><img src="../img/pulsebot-hero.webp" alt="PulseBot" style="object-position:50% 58%"></figure><figure class="slide" data-cap="Spot it, sort it"><img src="../img/viam-cell.webp" alt="Spot it, sort it" style="object-position:60% 45%"></figure><figure class="slide" data-cap="Tether"><img src="../img/tether-firstlight.webp" alt="Tether" style="object-position:50% 40%"></figure><figure class="slide" data-cap="REACH · Gazebo"><img src="../img/reach-gazebo.webp" alt="REACH · Gazebo" style="object-position:50% 50%"></figure><figure class="slide" data-cap="Plant Pal V2"><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal V2" style="object-position:55% 45%"></figure><figure class="slide" data-cap="Plant Pal V2.1 PCB"><img src="../img/plantpal-v21-pcb.webp" alt="Plant Pal V2.1 PCB" style="object-position:50% 50%"></figure>
+        <div class="ticks"></div>
+        <div class="hud"><span class="rec"><i></i><span class="cap"></span></span><span class="note">Stills for now · video clips go here</span></div>
+      </div>
+      <div class="intro">
+        <div>
+          <h1 class="name">Bilal<em>.</em></h1>
+          <p class="role">Electrical &amp; robotics engineer · Drexel ’27</p>
+        </div>
+        <div>
+          <p class="line">I build robots and the power systems that run them, and I design how they look.</p>
+          <div class="readout" aria-label="Summary">
+            <div><b>04</b><span>Top awards</span></div>
+            <div><b>21</b><span>Months at OPEX</span></div>
+            <div><b>11</b><span>Builds</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-hd">
+        <span class="ix">01</span><h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="robotics" aria-pressed="false"><i class="dot" style="background:var(--c-rob)"></i>Robotics</button>
+          <button class="chip" data-f="electronics" aria-pressed="false"><i class="dot" style="background:var(--c-ele)"></i>Electronics</button>
+          <button class="chip" data-f="product" aria-pressed="false"><i class="dot" style="background:var(--c-pro)"></i>Product</button>
+        </div>
+      </div>
+      <div class="projects">
+      <article class="proj" data-cats="robotics electronics">
+        <a class="media" href="../projects/reach.html" tabindex="-1" aria-hidden="true"><img src="../img/reach-gazebo.webp" alt="REACH: Assistive shelf-retrieval robot" loading="lazy" style="object-position:50% 50%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-01</span><span class="badge wip"><i></i>In build · senior design</span></div>
+          <h3>REACH</h3>
+          <p class="kind">Assistive shelf-retrieval robot</p>
+          <ul class="pts"><li>Team lead and electrical lead: power, the Jetson and Teensy stack, ROS 2 and integration</li><li>Two power chains with a solid-state relay, E-stop and a Teensy enable line</li><li>Drive base runs from ROS 2 at 50 Hz; first floor drive on Dec 16</li></ul>
+          <div class="tags"><span>ROS 2</span><span>Nav2</span><span>Jetson Orin Nano</span><span>Teensy 4.1</span><span>RS-485</span></div>
+          <div class="links"><a class="lk primary" href="../projects/reach.html">Read the full build →</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="robotics electronics">
+        <a class="media" href="../projects/pulsebot.html" tabindex="-1" aria-hidden="true"><img src="../img/pulsebot-hero.webp" alt="PulseBot: Search-and-rescue rover" loading="lazy" style="object-position:50% 58%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-02</span><span class="badge first"><i></i>1st · MakeNJIT 2026</span></div>
+          <h3>PulseBot</h3>
+          <p class="kind">Search-and-rescue rover</p>
+          <ul class="pts"><li>Omni-wheel rover that goes into collapsed structures ahead of first responders</li><li>Looks for survivors with heat, sound, gas and CO2 sensing; CO2 worked in the demo</li><li>Handheld controller over ESP-NOW; autonomous mode is still a prototype</li></ul>
+          <div class="tags"><span>ESP32-S3</span><span>ESP-NOW</span><span>Sensor fusion</span></div>
+          <div class="links"><a class="lk primary" href="../projects/pulsebot.html">Read the full build →</a><a class="lk" href="https://devpost.com/software/pulse-bot-67cegz" target="_blank" rel="noopener">Devpost ↗</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="robotics">
+        <a class="media" href="../projects/spot-it-sort-it.html" tabindex="-1" aria-hidden="true"><img src="../img/viam-bins.webp" alt="Spot it, sort it: Defect-sorting robot cell" loading="lazy" style="object-position:50% 50%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-03</span><span class="badge entry"><i></i>Viam × Intel hackathon</span></div>
+          <h3>Spot it, sort it</h3>
+          <p class="kind">Defect-sorting robot cell</p>
+          <ul class="pts"><li>Finds loose bolts and judges each with anomaly detection on an Intel GPU</li><li>Sorts into good, reject and hold bins with an xArm6</li><li>Aligning each crop before inspection is what made the scores separate</li></ul>
+          <div class="tags"><span>xArm6</span><span>RealSense</span><span>OpenVINO</span><span>Viam</span></div>
+          <div class="links"><a class="lk primary" href="../projects/spot-it-sort-it.html">Read the full build →</a><a class="lk" href="https://lnkd.in/p/enrujaZy" target="_blank" rel="noopener">Video ↗</a><a class="lk" href="https://github.com/Bilu54/viam-spot-it-sort-it" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="electronics product">
+        <a class="media" href="../projects/plant-pal.html" tabindex="-1" aria-hidden="true"><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal: Plant monitor, V1 to V2.1" loading="lazy" style="object-position:55% 45%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-04</span><span class="badge first"><i></i>Autodesk Hardware Track · DragonHacks 2025</span></div>
+          <h3>Plant Pal</h3>
+          <p class="kind">Plant monitor, V1 to V2.1</p>
+          <ul class="pts"><li>V1 placed 2nd at MakeNJIT 2025</li><li>V2 split into plant probes and a room station; 1st at Celebration of Engineering 2025</li><li>V2.1 is a custom PCB I designed and had fabricated</li></ul>
+          <div class="tags"><span>ESP32</span><span>GC9A01</span><span>Custom PCB</span></div>
+          <div class="links"><a class="lk primary" href="../projects/plant-pal.html">Read the full build →</a><a class="lk" href="https://devpost.com/software/plant-pal-tpl7e4" target="_blank" rel="noopener">Devpost V1 ↗</a><a class="lk" href="https://devpost.com/software/plant-pal-4d8lw2" target="_blank" rel="noopener">Devpost V2 ↗</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="product electronics">
+        <a class="media" href="../projects/tether.html" tabindex="-1" aria-hidden="true"><img src="../img/tether-hero.webp" alt="Tether: Bedside lamp" loading="lazy" style="object-position:50% 30%"></a>
+        <div class="body">
+          <div class="meta"><span class="no">EE-05</span><span class="badge study"><i></i>Product design studio</span></div>
+          <h3>Tether</h3>
+          <p class="kind">Bedside lamp</p>
+          <ul class="pts"><li>The dimmer knob hangs from the lamp on a twisted copper tether</li><li>Three hand-bent LED filaments with PWM dimming</li><li>CNC-carved walnut stem in a stone-finish pebble base</li></ul>
+          <div class="tags"><span>LED filament</span><span>PWM</span><span>CNC</span><span>3D printing</span></div>
+          <div class="links"><a class="lk primary" href="../projects/tether.html">Read the full build →</a></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="electronics">
+        <div class="media"><img src="../img/cradleguard-device.webp" alt="CradleGuard: Newborn safety monitor" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="body">
+          <div class="meta"><span class="no">EE-06</span><span class="badge first"><i></i>1st · Iron-Circuit Hackathon</span></div>
+          <h3>CradleGuard</h3>
+          <p class="kind">Newborn safety monitor</p>
+          <ul class="pts"><li>A swaddle-worn pod tracks rollover, temperature, moisture and pulse</li><li>A wristband alerts parents over ESP-NOW with color and vibration</li><li>Ran end to end in a five-hour IEEE hackathon. A prototype, not a medical device</li></ul>
+          <div class="tags"><span>ESP32-S3</span><span>ESP-NOW</span><span>IMU</span></div>
+          <div class="links"></div>
+        </div>
+      </article>
+      <article class="proj" data-cats="robotics">
+        <div class="media"><img src="../img/simjam-scene.webp" alt="REACH Sim Jam: One-day simulation build" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="body">
+          <div class="meta"><span class="no">EE-07</span><span class="badge entry"><i></i>Viam Robot Sim Jam · NYC</span></div>
+          <h3>REACH Sim Jam</h3>
+          <p class="kind">One-day simulation build</p>
+          <ul class="pts"><li>An SO-101 arm on a 0–870 mm mast fetches items in a MuJoCo supermarket</li><li>When the motion planner couldn&#x27;t solve our arm, we wrote analytic IK</li><li>5 of 5 runs on the judges&#x27; commands. Built with Zarar Haroon Khokhar</li></ul>
+          <div class="tags"><span>MuJoCo</span><span>Viam</span><span>Analytic IK</span><span>Python</span></div>
+          <div class="links"><a class="lk" href="https://lnkd.in/p/e8e55i4C" target="_blank" rel="noopener">Video ↗</a><a class="lk" href="https://github.com/Bilu54/REACH-simjam" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sim">
+    <div class="wrap">
+      <div class="sec-hd"><span class="ix">02</span><h2>Sim vs real</h2></div>
+      <div class="svr">
+        <figure><img src="../img/reach-gazebo.webp" alt="REACH base in the Gazebo simulation"><figcaption>Sim · Gazebo</figcaption></figure>
+        <figure class="empty"><figcaption>Real · Dec 16</figcaption><p>Your clip of the REACH base driving on the floor goes here.</p></figure>
+      </div>
+      <p class="svr-note">The same drive base, first in Gazebo, then on the floor on December 16. Pairs like this show a reviewer that your sim actually transfers.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="story">
+    <div class="wrap story">
+      <div class="tag">Where it started · age 9</div>
+      <div>
+        <p class="big">I built an electric boat and wanted to steer it, so I opened my RC car and copied its wiring.</p>
+        <p>I didn't know what soldering was or which wire was positive. I grew up in the countryside in Pakistan with no internet, so there was nobody to ask. It worked anyway.</p>
+        <p>Now I study Electrical Engineering at Drexel with a minor in Product Design, and I've spent 21 months at OPEX on machine vision, controls and power for warehouse automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-hd"><span class="ix">03</span><h2>Experience</h2></div>
+      <div class="exp">
+        <div><span class="when">Oct 2026 – now</span><div><h3>Research Intern · OPEX Corporation</h3><p>Electrical design and PLC program for an integrated conveyor weighing system on Beckhoff EtherCAT.</p></div></div>
+        <div><span class="when">Mar – Sep 2026</span><div><h3>Electrical Engineer Co-op · OPEX</h3><p>A low-cost smart camera with classical vision, a scanner-cabinet power study, and an ESP32 LED controller proposal.</p></div></div>
+        <div><span class="when">Oct 2025 – Mar 2026</span><div><h3>Research Intern · OPEX</h3><p>EtherCAT feasibility and cost analysis for custom slave boards.</p></div></div>
+        <div><span class="when">Mar – Sep 2025</span><div><h3>Electrical Engineer Co-op · OPEX</h3><p>Beckhoff EtherCAT networks, PLCs, I/O, power distribution and motor control.</p></div></div>
+        <div><span class="when">Sep 2023 – Mar 2024</span><div><h3>Manufacturing Engineer Co-op · Davlyn</h3><p>Die modeling in Inventor and a PLC encoder attachment for heat-treat speed control.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="foot" id="contact">
+    <div class="wrap">
+      <h2>Let’s build something.</h2>
+      <div class="row">
+        <a class="key hot" href="mailto:mb4399@drexel.edu">mb4399@drexel.edu</a>
+        <a class="key" href="https://www.linkedin.com/in/bilal54/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="key" href="https://github.com/Bilu54" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="key" href="https://devpost.com/mbilalmalik444" target="_blank" rel="noopener">Devpost ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="lab" aria-label="Design lab controls">
+  <header><b><i></i>Design lab</b><span>– / +</span></header>
+  <div class="rows">
+    <div><div class="lbl"><span>Color</span></div><div class="seg">
+      <button data-k="color" data-v="braun">Braun</button><button data-k="color" data-v="te">TE</button><button data-k="color" data-v="dark">Dark</button></div></div>
+    <div><div class="lbl"><span>Type</span><span>A · B · C · D</span></div><div class="seg">
+      <button data-k="type" data-v="a" title="Archivo + Plex Mono">A</button><button data-k="type" data-v="b" title="JetBrains Mono">B</button>
+      <button data-k="type" data-v="c" title="Inter + Plex Mono">C</button><button data-k="type" data-v="d" title="Space Grotesk + Space Mono">D</button></div></div>
+    <div><div class="lbl"><span>Projects</span></div><div class="seg">
+      <button data-k="layout" data-v="stack">Stack</button><button data-k="layout" data-v="grid">Grid</button></div></div>
+    <p class="hint">A Archivo + Plex Mono · B JetBrains Mono · C Inter · D Space Grotesk + Mono. Your pick is saved in the link, so you can send me a combo.</p>
+  </div>
+</aside>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  const root = document.documentElement;
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  const q = new URLSearchParams(location.search);
+  const state = { color: q.get('color') || store.get('lab-color') || 'braun',
+                  type:  q.get('type')  || store.get('lab-type')  || 'a',
+                  layout:q.get('layout')|| store.get('lab-layout')|| 'stack' };
+  let lastLight = state.color === 'dark' ? 'braun' : state.color;
+  function apply() {
+    root.dataset.color = state.color; root.dataset.type = state.type; root.dataset.layout = state.layout;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', state[b.dataset.k] === b.dataset.v));
+    const sw = document.getElementById('theme'); sw.setAttribute('aria-checked', state.color === 'dark');
+    for (const k in state) store.set('lab-' + k, state[k]);
+    const u = new URL(location); for (const k in state) u.searchParams.set(k, state[k]); history.replaceState(null, '', u);
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    state[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'color' && b.dataset.v !== 'dark') lastLight = b.dataset.v; apply();
+  }));
+  document.getElementById('theme').addEventListener('click', () => {
+    state.color = state.color === 'dark' ? lastLight : 'dark'; apply();
+  });
+  const lab = document.querySelector('.lab');
+  lab.querySelector('header').addEventListener('click', () => { lab.classList.toggle('min'); });
+  if (matchMedia('(max-width: 860px)').matches) lab.classList.add('min');
+  apply();
+
+  // toast
+  const toast = document.querySelector('.toast'); let tt;
+  function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async e => {
+    e.preventDefault();
+    try { await navigator.clipboard.writeText(b.dataset.copy); say('Email copied · ' + b.dataset.copy); }
+    catch (_) { location.href = 'mailto:' + b.dataset.copy; }
+  }));
+  document.querySelectorAll('[data-pending]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); say('Resume link goes live after review');
+  }));
+
+  // filters
+  const chips = document.querySelectorAll('.chip'), cards = document.querySelectorAll('.proj');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    const f = c.dataset.f;
+    cards.forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.cats.split(' ').includes(f)));
+  }));
+
+  // reel
+  const reel = document.querySelector('.reel'), slides = [...reel.querySelectorAll('.slide')];
+  const ticks = reel.querySelector('.ticks'), cap = reel.querySelector('.cap');
+  slides.forEach(() => ticks.insertAdjacentHTML('beforeend', '<b><i></i></b>'));
+  const bars = [...ticks.querySelectorAll('i')];
+  const DUR = 4500, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, t0 = performance.now(), paused = false;
+  function show(n) {
+    slides[i].classList.remove('on'); bars[i].style.width = '100%';
+    i = (n + slides.length) % slides.length; if (i === 0) bars.forEach(b => b.style.width = '0');
+    const s = slides[i]; void s.offsetWidth; s.classList.add('on'); cap.textContent = s.dataset.cap; t0 = performance.now();
+  }
+  function tick(now) {
+    if (!paused && !reduce) { const p = (now - t0) / DUR; bars[i].style.width = Math.min(100, p * 100) + '%'; if (p >= 1) show(i + 1); }
+    else t0 = now - (parseFloat(bars[i].style.width) || 0) / 100 * DUR;
+    requestAnimationFrame(tick);
+  }
+  reel.addEventListener('pointerenter', () => paused = true);
+  reel.addEventListener('pointerleave', () => paused = false);
+  cap.textContent = slides[0].dataset.cap; requestAnimationFrame(tick);
+
+  // nav state
+  const secs = [...document.querySelectorAll('main section[id]')], navs = document.querySelectorAll('.nav a');
+  addEventListener('scroll', () => {
+    let cur = ''; secs.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+    navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
