@@ -39,7 +39,7 @@ a { color:inherit; }
 .bar { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom:1px solid var(--line); }
 .bar .wrap { display:flex; align-items:center; gap:1rem; height:60px; }
-.logo { font-family:var(--f-d); font-weight:800; font-size:1.08rem; letter-spacing:-.01em; text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; }
+.logo { font-family:'Archivo',system-ui,sans-serif; font-weight:800; font-size:1.08rem; letter-spacing:-.01em; text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; }
 .logo i { width:9px; height:9px; border-radius:50%; background:var(--acc); display:block; }
 .led { width:8px; height:8px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent); animation: pulse 3s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity:.45; } }
@@ -99,12 +99,10 @@ html[data-color="dark"] .switch i { transform: translateX(20px); background:var(
 .hero-img, .hero-img img { position:absolute; inset:0; width:100%; height:100%; }
 .hero-img img { object-fit:cover; object-position:62% 30%; transform-origin:62% 30%; will-change:transform; }
 .hero::after { content:''; position:absolute; inset:0; background:
-  linear-gradient(90deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.35) 48%, rgba(10,10,10,0) 70%),
+  linear-gradient(90deg, rgba(10,10,10,.86) 0%, rgba(10,10,10,.6) 42%, rgba(10,10,10,0) 72%),
   linear-gradient(0deg, rgba(10,10,10,.55) 0%, transparent 45%); }
-.hero-txt { position:absolute; left:0; right:0; bottom:9vh; z-index:2; }
-.hero .role { color:rgba(244,242,238,.78); margin:0 0 .8rem; }
+.hero-txt { position:absolute; left:0; right:0; bottom:7vh; z-index:2; }
 .hero .name { color:#F4F2EE; }
-.hero .line { color:rgba(244,242,238,.9); max-width:34ch; margin-top:1.1rem; font-size:1.15rem; }
 .hero-cta { display:flex; gap:.6rem; margin-top:1.6rem; flex-wrap:wrap; }
 .key.ghost { background:transparent; color:#F4F2EE; border-color:#F4F2EE; box-shadow:0 3px 0 #F4F2EE; }
 .key.ghost:hover { background:rgba(255,255,255,.1); }
@@ -113,6 +111,20 @@ html[data-color="dark"] .switch i { transform: translateX(20px); background:var(
 .spec { padding:1.6rem 0 0; }
 .spec .readout { margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; }
 .sec:first-of-type { border-top:0; }
+
+
+/* hero intro block, as on the first site */
+.hero .eyebrow { display:flex; align-items:center; gap:.9rem; font-family:var(--f-m); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,242,238,.78); }
+.hero .eyebrow::before { content:''; width:28px; height:1px; background:currentColor; }
+.hero .name { font-family:'Archivo',system-ui,sans-serif; font-weight:800; letter-spacing:-.045em; font-size:clamp(4rem, 11vw, 8.5rem); line-height:.9; margin:1.2rem 0 1.4rem; }
+.hero .name em { color:var(--acc); }
+.hero .sub { font-family:var(--f-m); font-size:.92rem; letter-spacing:.06em; color:rgba(244,242,238,.72); }
+.hero .sub b { color:#F4F2EE; font-weight:600; }
+.hero .sub i { font-style:normal; margin:0 .9rem; opacity:.6; }
+.hero .line { font-family:'Archivo',system-ui,sans-serif; font-size:1.08rem; line-height:1.65; max-width:52ch; margin:1.4rem 0 0; color:rgba(244,242,238,.9); }
+.stats { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem 1.8rem; margin:1.6rem 0 0; padding:0; font-family:var(--f-m); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(244,242,238,.7); }
+.stats b { font-family:'Archivo',system-ui,sans-serif; font-weight:800; font-size:1.15rem; letter-spacing:0; color:#F4F2EE; margin-right:.5rem; vertical-align:-2px; }
+.stats li:first-child b { color:var(--acc); }
 
 /* ── sections ── */
 .sec { padding:4.5rem 0; border-top:1px solid var(--line); }
@@ -260,7 +272,10 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
 
 @media (max-width: 1000px) { .lead { grid-template-columns:1fr 1fr; } }
 @media (max-width: 860px) {
-  .spec .readout { grid-template-columns:1fr 1fr; }
+  .hero .line { font-size:.95rem; }
+  .hero .sub { font-size:.8rem; }
+  .hero .sub i { margin:0 .5rem; }
+  .hero-txt { bottom:4vh; }
   .scroll-cue { display:none; }
   .hero::after { background: linear-gradient(0deg, rgba(10,10,10,.85) 0%, rgba(10,10,10,.35) 55%, rgba(10,10,10,.1) 100%); }
   .hero-img img { object-position:68% 30%; }
@@ -274,6 +289,14 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
   .svr, .story, .exp > div, .roles > li { grid-template-columns:1fr; gap:.4rem; }
   .lead { grid-template-columns:1fr; }
   .lab { left:auto; right:12px; width:240px; bottom:12px; }
+}
+@media (max-width: 700px) {
+  .hero { background:#141414; }
+  .hero-img { bottom:auto !important; height:46%; }
+  .hero-img img { object-position:70% 28%; }
+  .hero::after { background: linear-gradient(180deg, transparent 0%, transparent 30%, #141414 46%) !important; }
+  .hero-txt { bottom:3vh; }
+  .hero .name { margin:.8rem 0 1rem; }
 }
 @media (max-width: 560px) {
   html[data-layout="grid"] .proj.wide { grid-column:auto; }
@@ -315,24 +338,19 @@ html[data-layout="grid"] .proj:first-child .media { aspect-ratio: 16/8; }
       <img src="../img/hero-me.webp" alt="Bilal soldering PulseBot's electronics at a hackathon bench covered in parts and wire">
     </picture>
     <div class="hero-txt wrap">
-      <p class="role">Electrical &amp; robotics engineer · Drexel ’27</p>
+      <div class="eyebrow">Electrical Engineering · Drexel University · Class of 2027</div>
       <h1 class="name">Bilal<em>.</em></h1>
-      <p class="line">I build robots and the power systems that run them, and I design how they look.</p>
+      <div class="sub"><b>Electrical Engineer</b><i>/</i>Product Designer<i>/</i>Maker</div>
+      <p class="line">Building hardware that ships — from four top hackathon awards to industrial automation at OPEX Corporation and an assistive robot for senior design. International student from Pakistan, studying EE at Drexel University with a minor in Product Design.</p>
+      <ul class="stats" aria-label="Summary">
+        <li><b>4×</b>Top awards</li><li><b>21</b>Months at OPEX</li><li><b>5</b>Industry terms</li><li><b>11</b>Projects</li>
+      </ul>
       <div class="hero-cta"><a class="key hot" href="#work">See the work</a><a class="key ghost" href="#" data-pending>Resume</a></div>
     </div>
     <span class="scroll-cue" aria-hidden="true">Scroll</span>
   </section>
 
   <div class="over">
-  <section class="spec">
-    <div class="wrap readout" aria-label="Summary">
-      <div><b>04</b><span>Top awards</span></div>
-      <div><b>21</b><span>Months at OPEX</span></div>
-      <div><b>07</b><span>Featured builds</span></div>
-      <div><b>01</b><span>Hardware track hosted</span></div>
-    </div>
-  </section>
-
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-hd">
