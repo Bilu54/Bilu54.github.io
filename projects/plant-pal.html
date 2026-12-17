@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Pal — Bilal</title>
+  <meta name="description" content="An IoT plant-health monitor that grew from one all-in-one probe into separate plant probes and a room station, then into a custom PCB I designed and had fabricated.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="nav-logo" href="../index.html">Bilal<i></i></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a class="active" href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="cs">
+    <a class="cs-back" href="../index.html#projects">← All projects</a>
+    <header class="cs-head">
+      <div>
+        <div class="cs-status"><span class="em first"><i></i></span>2nd · MakeNJIT 2025 → Best Hardware Hack · DragonHacks 2025 → custom PCB</div>
+        <h1 class="cs-title">Plant Pal<span>.</span></h1>
+        <p class="cs-lede">An IoT plant-health monitor that grew from one all-in-one probe into separate plant probes and a room station, then into a custom PCB I designed and had fabricated.</p>
+        
+      </div>
+      <dl class="cs-meta spec">
+        <div class="spec-head"><span>project.spec</span><span><i class="led"></i>Complete</span></div>
+        <div class="spec-row"><dt>Role</dt><dd>Team lead · system architecture, embedded hardware, sensor integration, PCB design, UI</dd></div><div class="spec-row"><dt>Awards</dt><dd>2nd of 30 teams, MakeNJIT 2025 · Best Hardware Hack, DragonHacks 2025 · 1st, Celebration of Engineering 2025</dd></div><div class="spec-row"><dt>Boards</dt><dd>ESP32, Seeed XIAO ESP32, ESP32 DevKit, custom PCB</dd></div><div class="spec-row"><dt>Stack</dt><dd>Arduino C++, TFT_eSPI, Wi-Fi, ESP-NOW</dd></div><div class="spec-row"><dt>Status</dt><dd>V2.1 PCB fabricated; multi-plant testing next</dd></div>
+      </dl>
+    </header>
+
+    <figure class="cs-hero">
+      <a href="../img/plantpal-v2-hero.webp" data-cap="Plant Pal V2: the room station&#x27;s round display next to a plant probe with a light-pipe status leaf."><img src="../img/plantpal-v2-hero.webp" alt="Plant Pal V2: the room station&#x27;s round display next to a plant probe with a light-pipe status leaf."></a>
+      <figcaption>Plant Pal V2: the room station's round display next to a plant probe with a light-pipe status leaf.</figcaption>
+    </figure>
+
+<section class="cs-sec"><h2>The problem</h2><div class="body"><p>Healthy plants need the right soil moisture, temperature, humidity and light, and checking them one by one doesn't scale past a few plants.</p><p>Plant Pal splits the job: small probes watch each plant, and one station watches the room.</p></div></section>
+<section class="cs-sec"><h2>Three versions</h2><div class="body"><div class="versions"><div class="version"><h3>V1</h3><div class="when">MakeNJIT 2025 · 2nd of 30 teams</div><p>An all-in-one ESP32 probe with soil moisture, temperature, humidity and light sensing, an OLED, and red and green status LEDs. Wi-Fi linked it to cloud logging, a mobile app and a website.</p></div><div class="version"><h3>V2</h3><div class="when">DragonHacks 2025 · Best Hardware Hack</div><p>Split into plant probes (XIAO ESP32, soil moisture, light, RGB status in a light-pipe leaf) and a room station (ESP32, temperature, humidity, MQ9 air quality, 1.28-inch round display with custom icons). The probes are designed to report to the station over ESP-NOW.</p></div><div class="version"><h3>V2.1</h3><div class="when">Custom PCB · fabricated</div><p>A compact board I designed and had fabricated, with a 25 × 25 mm footprint demonstrated. The next revision adds 0603 power LEDs and an edge-card programming connector.</p></div></div></div></section>
+<section class="cs-sec"><h2>Hardest problem</h2><div class="body"><div class="story"><p>V1 put every sensor in one device, which meant one full setup per plant. It didn't scale.</p><p>For V2 I separated what belongs to each plant (soil moisture and light) from what belongs to the room (temperature, humidity and air quality). Each plant gets a small, cheap probe, and one station covers the whole room.</p></div></div></section>
+<section class="cs-sec"><h2>Gallery</h2><div class="body"><div class="gallery"><figure><a href="../img/plantpal-v2-plant.webp" data-cap="A V2 probe in a pothos, status leaf glowing green."><img src="../img/plantpal-v2-plant-sm.webp" alt="A V2 probe in a pothos, status leaf glowing green." loading="lazy"></a><figcaption>A V2 probe in a pothos, status leaf glowing green.</figcaption></figure><figure><a href="../img/plantpal-v1-case.webp" data-cap="V1 in its printed case."><img src="../img/plantpal-v1-case-sm.webp" alt="V1 in its printed case." loading="lazy"></a><figcaption>V1 in its printed case.</figcaption></figure><figure><a href="../img/plantpal-v1-bare.webp" data-cap="V1 internals: OLED, sensor, status LEDs and capacitive probe."><img src="../img/plantpal-v1-bare-sm.webp" alt="V1 internals: OLED, sensor, status LEDs and capacitive probe." loading="lazy"></a><figcaption>V1 internals: OLED, sensor, status LEDs and capacitive probe.</figcaption></figure><figure class="contain"><a href="../img/plantpal-v21-pcb.webp" data-cap="V2.1 custom PCB layout."><img src="../img/plantpal-v21-pcb-sm.webp" alt="V2.1 custom PCB layout." loading="lazy"></a><figcaption>V2.1 custom PCB layout.</figcaption></figure><figure><a href="../img/plantpal-v1-solder.webp" data-cap="Soldering V1 at MakeNJIT 2025."><img src="../img/plantpal-v1-solder-sm.webp" alt="Soldering V1 at MakeNJIT 2025." loading="lazy"></a><figcaption>Soldering V1 at MakeNJIT 2025.</figcaption></figure><figure><a href="../img/plantpal-v2-award.webp" data-cap="Best Hardware Hack at DragonHacks 2025."><img src="../img/plantpal-v2-award-sm.webp" alt="Best Hardware Hack at DragonHacks 2025." loading="lazy"></a><figcaption>Best Hardware Hack at DragonHacks 2025.</figcaption></figure></div></div></section>
+<section class="cs-sec"><h2>What's next</h2><div class="body"><ul class="exp-list"><li>Validate the ESP-NOW link with several plants at once.</li><li>Build the V2 app and dashboard, finish the compact PCB, and add sleep modes for battery life.</li></ul></div></section>
+<section class="cs-sec"><h2>Credits</h2><div class="body"><p>Built with my hackathon teams at MakeNJIT and DragonHacks, which I led.</p></div></section>
+
+    <div class="cs-next">
+      <a class="cs-back" href="tether.html">← Tether</a>
+      <a class="cs-back" href="reach.html">REACH →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Bilal — Built with intention</p>
+    <p>Drexel University · Philadelphia, PA</p>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img alt=""><p></p></div>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), im = lb.querySelector('img'), cap = lb.querySelector('p');
+  document.querySelectorAll('a[data-cap]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); im.src = a.getAttribute('href'); im.alt = a.dataset.cap;
+      cap.textContent = a.dataset.cap; lb.classList.add('on');
+    });
+  });
+  function close() { lb.classList.remove('on'); im.removeAttribute('src'); }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>

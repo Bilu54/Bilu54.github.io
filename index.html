@@ -4,442 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bilal — EE Portfolio</title>
+  <meta name="description" content="Muhammad Bilal — Electrical Engineering at Drexel. Robotics, embedded hardware, and product design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    /* ═════════════════════════════════════════════════════════════════════
-       DESIGN LANGUAGE
-       Braun / Rams restraint — off-white and grey bodies, one orange accent,
-       perforated grilles, circle-in-square — with a kinetic, balanced streak
-       borrowed from hanging mobiles. Electronics stay visible, never hidden.
-    ═════════════════════════════════════════════════════════════════════ */
-    :root {
-      --paper:  #EFEDE8;
-      --panel:  #F7F5F1;
-      --grey-1: #E4E1DA;
-      --line:   #CFCBC3;
-      --grey-3: #A5A199;
-      --muted:  #66635D;
-      --ink:    #22211F;
-      --orange: #E8540C;
-      --f-d: 'Archivo', 'Helvetica Neue', sans-serif;
-      --f-m: 'IBM Plex Mono', ui-monospace, monospace;
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--f-d);
-      font-weight: 400;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* paper grain */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      opacity: 0.07; mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    }
-
-    .wrap { position: relative; z-index: 1; }
-    a { color: inherit; }
-    strong { font-weight: 600; }
-
-    .mono { font-family: var(--f-m); }
-    .perf {
-      background-image: radial-gradient(circle, var(--grey-3) 1.1px, transparent 1.5px);
-      background-size: 11px 11px;
-    }
-
-    /* ══ NAV ═════════════════════════════════════════════════════════════ */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-      padding: 0.9rem 2rem;
-      background: rgba(239,237,232,0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-logo {
-      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
-    }
-    .nav-logo i {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--orange); display: block;
-    }
-    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
-    .nav-links a {
-      font-family: var(--f-m); font-size: 0.68rem; letter-spacing: 0.14em;
-      text-transform: uppercase; text-decoration: none; color: var(--muted);
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      transition: color .2s;
-    }
-    .nav-links a::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%;
-      border: 1px solid var(--grey-3); transition: background .2s, border-color .2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links a.active { color: var(--ink); }
-    .nav-links a.active::before { background: var(--orange); border-color: var(--orange); }
-
-    /* ══ HERO ════════════════════════════════════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      max-width: 1180px; margin: 0 auto;
-      padding: 7.5rem 2rem 4rem;
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center;
-    }
-    .hero-label {
-      font-family: var(--f-m); font-size: 0.68rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--muted);
-      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem;
-    }
-    .hero-label::before { content: ''; width: 28px; height: 1px; background: var(--ink); }
-
-    .hero-name {
-      font-weight: 800; letter-spacing: -0.045em; line-height: 0.9;
-      font-size: clamp(4.5rem, 12vw, 9.5rem);
-    }
-    .hero-name span { color: var(--orange); }
-
-    .hero-sub {
-      margin-top: 1.4rem; font-family: var(--f-m); font-size: 0.82rem;
-      letter-spacing: 0.06em; color: var(--muted);
-    }
-    .hero-sub b { color: var(--ink); font-weight: 500; }
-
-    .hero-desc {
-      margin-top: 1.5rem; max-width: 30rem; font-size: 1.05rem; line-height: 1.7;
-      color: #3b3935;
-    }
-
-    .hero-ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2.25rem; }
-    .btn {
-      font-family: var(--f-m); font-size: 0.7rem; letter-spacing: 0.14em;
-      text-transform: uppercase; text-decoration: none;
-      padding: 0.9rem 1.35rem; border: 1px solid var(--ink); border-radius: 2px;
-      display: inline-flex; align-items: center; gap: 0.7rem;
-      transition: background .2s, color .2s, border-color .2s, transform .2s;
-    }
-    .btn i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: block; }
-    .btn-p { background: var(--ink); color: var(--paper); }
-    .btn-p:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); }
-    .btn-p:hover i { background: var(--paper); }
-    .btn-s { background: transparent; color: var(--ink); }
-    .btn-s:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
-
-    /* instrument panel with kinetic mobile */
-    .panel {
-      position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 540px; justify-self: end;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
-      overflow: hidden; touch-action: pan-y;
-    }
-    .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .panel-plate {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.8rem 1.1rem; border-top: 1px solid var(--line);
-      font-family: var(--f-m); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); background: var(--panel);
-    }
-    .led {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--orange);
-      display: inline-block; margin-right: 0.5rem; vertical-align: middle;
-      box-shadow: 0 0 0 3px rgba(232,84,12,0.14);
-      animation: pulse 3.2s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .panel-hint {
-      position: absolute; top: 0.9rem; right: 1.1rem;
-      font-family: var(--f-m); font-size: 0.58rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--grey-3);
-    }
-
-    .rise { opacity: 0; transform: translateY(16px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
-    /* ══ SECTION FRAME ═══════════════════════════════════════════════════ */
-    .sec {
-      max-width: 1180px; margin: 0 auto; padding: 6rem 2rem;
-      display: grid; grid-template-columns: 210px 1fr; gap: 2rem 3.5rem;
-      border-top: 1px solid var(--line);
-    }
-    .sec-hdr { position: sticky; top: 92px; align-self: start; }
-    .idx { display: inline-flex; align-items: center; gap: 0.8rem; }
-    .idx i {
-      width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 2px;
-      display: grid; place-items: center; background: var(--panel);
-    }
-    .idx i::after {
-      content: ''; width: 14px; height: 14px; border-radius: 50%;
-      border: 1.5px solid var(--ink); transition: background .3s, border-color .3s;
-    }
-    .idx.on i::after { background: var(--orange); border-color: var(--orange); }
-    .idx b { font-family: var(--f-m); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.16em; }
-    .sec-title {
-      margin-top: 1.1rem; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
-    }
-    .sec-note {
-      margin-top: 0.5rem; font-family: var(--f-m); font-size: 0.66rem;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-    }
-    .sec-body { min-width: 0; }
-
-    .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
-    .rv.vis { opacity: 1; transform: none; }
-
-    /* ══ ABOUT ═══════════════════════════════════════════════════════════ */
-    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; }
-    .about-text p { color: #3b3935; margin-bottom: 1rem; font-size: 0.99rem; line-height: 1.78; }
-    .about-text strong { color: var(--ink); }
-
-    .recog-title, .spec-title {
-      font-family: var(--f-m); font-size: 0.64rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--muted); margin: 1.6rem 0 0.7rem;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip {
-      font-family: var(--f-m); font-size: 0.64rem; letter-spacing: 0.06em;
-      padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 2px;
-      background: var(--panel); color: var(--muted);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-    }
-    .chip.first { color: var(--ink); border-color: var(--grey-3); }
-    .chip.first::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
-
-    .spec {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 4px; align-self: start;
-    }
-    .spec-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--line);
-      font-family: var(--f-m); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-    }
-    .spec-row {
-      display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem;
-      padding: 0.6rem 1.1rem; border-bottom: 1px solid var(--grey-1);
-      font-size: 0.84rem; line-height: 1.45;
-    }
-    .spec-row:last-child { border-bottom: none; }
-    .spec-row dt { font-family: var(--f-m); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 0.15rem; }
-    .spec-row dd { color: var(--ink); }
-
-    /* ══ PROJECTS ════════════════════════════════════════════════════════ */
-    .origin {
-      position: relative; margin: 0 0 1.7rem; padding: 0.15rem 0 0.15rem 1.4rem;
-      border-left: 1px solid var(--ink);
-    }
-    .origin::before {
-      content: ''; position: absolute; left: -5px; top: 0.3rem;
-      width: 9px; height: 9px; border-radius: 50%; background: var(--orange);
-    }
-    .origin .origin-tag {
-      display: block; margin-bottom: 0.6rem; font-family: var(--f-m); font-size: 0.62rem;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-    }
-    .origin p { font-size: 1.08rem; line-height: 1.72; color: var(--ink); margin: 0; }
-
-    /* design-studio mark: square inside the square */
-    .em.study i { border-radius: 2px; border: 1.5px solid var(--ink); width: 14px; height: 14px; }
-
-    .legend {
-      display: flex; flex-wrap: wrap; gap: 1.1rem 1.6rem; margin-bottom: 1.5rem;
-      font-family: var(--f-m); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
-    }
-    .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
-    .legend .em { width: 22px; height: 22px; }
-    .legend .em i { width: 10px; height: 10px; }
-    .legend .em.wip i::after { inset: 2px; }
-
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-    .proj-card {
-      position: relative; background: var(--panel); border: 1px solid var(--line);
-      border-radius: 4px; padding: 1.5rem;
-      transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s;
-    }
-    .proj-card.span2 { grid-column: span 2; }
-    .proj-card::after {
-      content: ''; position: absolute; top: 1.15rem; right: 1.15rem;
-      width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, box-shadow .3s;
-    }
-    .proj-card:hover { transform: translateY(-3px); border-color: var(--ink); }
-    .proj-card:hover::after { background: var(--orange); box-shadow: 0 0 0 4px rgba(232,84,12,0.15); }
-
-    .em {
-      width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 2px;
-      display: grid; place-items: center; background: var(--paper); flex-shrink: 0;
-    }
-    .em i { width: 16px; height: 16px; border-radius: 50%; display: block; position: relative; }
-    .em.first i  { background: var(--orange); }
-    .em.second i { background: var(--ink); }
-    .em.wip i    { border: 1.5px solid var(--ink); }
-    .em.wip i::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--orange); }
-    .em.prop i   { border: 1.5px dashed var(--ink); }
-    .em.done i   { background: var(--grey-3); }
-    .em.brand i  { border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
-
-    .proj-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.1rem; padding-right: 1.5rem; }
-    .proj-status {
-      font-family: var(--f-m); font-size: 0.62rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted); line-height: 1.45;
-    }
-    .proj-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 0.6rem; }
-    .proj-desc { font-size: 0.89rem; color: #3b3935; line-height: 1.68; margin-bottom: 1.2rem; }
-    .proj-desc strong { color: var(--ink); }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-    .tag {
-      font-family: var(--f-m); font-size: 0.6rem; letter-spacing: 0.05em;
-      padding: 0.2rem 0.5rem; border: 1px solid var(--line); border-radius: 2px; color: var(--muted);
-    }
-
-    /* ══ EXPERIENCE ══════════════════════════════════════════════════════ */
-    .exp-item {
-      display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem;
-      padding: 1.7rem 0; border-top: 1px solid var(--line);
-    }
-    .exp-item:first-child { border-top: none; padding-top: 0; }
-    .exp-date {
-      font-family: var(--f-m); font-size: 0.66rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted); line-height: 1.7;
-    }
-    .exp-date b { display: block; color: var(--ink); font-weight: 500; }
-    .exp-role { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
-    .exp-org { font-family: var(--f-m); font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.02em; }
-    .exp-desc { margin-top: 0.7rem; font-size: 0.9rem; color: #3b3935; line-height: 1.7; }
-
-    .roles { position: relative; margin-top: 1.4rem; padding-left: 1.4rem; border-left: 1px solid var(--line); }
-    .sub-role { position: relative; margin-bottom: 1.7rem; }
-    .sub-role:last-child { margin-bottom: 0; }
-    .sub-role::before {
-      content: ''; position: absolute; left: calc(-1.4rem - 5px); top: 0.2rem;
-      width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink);
-    }
-    .sub-role.cur::before { background: var(--orange); border-color: var(--orange); }
-    .sub-date { font-family: var(--f-m); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .sub-title { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; margin: 0.15rem 0 0.6rem; }
-    .sub-title em {
-      font-style: normal; font-family: var(--f-m); font-size: 0.58rem; letter-spacing: 0.14em;
-      margin-left: 0.6rem; padding: 0.15rem 0.45rem; border: 1px solid var(--orange); color: var(--orange);
-      border-radius: 2px; vertical-align: middle;
-    }
-    .exp-list { list-style: none; }
-    .exp-list li {
-      position: relative; padding-left: 1.1rem; margin-bottom: 0.5rem;
-      font-size: 0.88rem; color: #3b3935; line-height: 1.66;
-    }
-    .exp-list li::before {
-      content: ''; position: absolute; left: 0; top: 0.62rem;
-      width: 5px; height: 5px; border-radius: 50%; background: var(--grey-3);
-    }
-    .exp-list strong { color: var(--ink); }
-
-    /* ══ SKILLS ══════════════════════════════════════════════════════════ */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; }
-    .skill-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-    .skill-grille { height: 22px; border-bottom: 1px solid var(--line); }
-    .skill-body { padding: 1.1rem 1.2rem 1.2rem; }
-    .skill-title {
-      font-family: var(--f-m); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em;
-      text-transform: uppercase; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.6rem;
-    }
-    .skill-title::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); }
-    .chip-list { list-style: none; }
-    .chip-list li {
-      font-size: 0.84rem; color: #3b3935; padding: 0.38rem 0; border-bottom: 1px solid var(--grey-1); line-height: 1.4;
-    }
-    .chip-list li:last-child { border-bottom: none; }
-
-    /* ══ CONTENT ═════════════════════════════════════════════════════════ */
-    .brand-panel {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
-      display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden; margin-bottom: 1.1rem;
-    }
-    .brand-main { padding: 2rem; }
-    .blog-brand { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-    .blog-brand em { font-style: normal; color: var(--orange); }
-    .blog-desc { margin-top: 1rem; font-size: 0.93rem; color: #3b3935; line-height: 1.72; }
-    .brand-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); }
-    .bm { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.4rem 0.4rem; border-right: 1px solid var(--line); text-align: center; }
-    .bm:last-child { border-right: none; }
-    .bm-label { font-family: var(--f-m); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
-    .bm-glyph { width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 2px; display: grid; place-items: center; }
-    .bm-glyph i { display: block; width: 20px; height: 20px; border-radius: 50%; }
-    .g-solid i { background: var(--ink); }
-    .g-ring i  { border: 2px solid var(--ink); }
-    .g-half i  { border: 2px solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
-
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .pillar { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.3rem; }
-    .pillar-n {
-      width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink);
-      display: grid; place-items: center; font-family: var(--f-m); font-size: 0.66rem; margin-bottom: 0.9rem;
-    }
-    .pillar-title { font-family: var(--f-m); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .pillar-desc { font-size: 0.86rem; color: #3b3935; line-height: 1.62; }
-
-    /* ══ CONTACT ═════════════════════════════════════════════════════════ */
-    .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
-    .contact-h { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 1.2rem; }
-    .contact-p { color: #3b3935; font-size: 0.97rem; line-height: 1.72; margin-bottom: 1.4rem; max-width: 30rem; }
-    .avail { font-family: var(--f-m); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; }
-
-    .clinks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-    .clink {
-      display: flex; align-items: center; gap: 1rem; padding: 0.95rem 0.2rem;
-      border-bottom: 1px solid var(--line); text-decoration: none;
-      font-family: var(--f-m); font-size: 0.78rem; letter-spacing: 0.04em;
-      transition: padding .25s cubic-bezier(.2,.7,.2,1), background .25s;
-    }
-    .clink:hover { padding-left: 0.9rem; background: var(--panel); }
-    .clink-icon {
-      width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 2px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 0.72rem; background: var(--panel); transition: background .2s, color .2s, border-color .2s;
-    }
-    .clink:hover .clink-icon { background: var(--orange); border-color: var(--orange); color: var(--paper); }
-
-    /* ══ FOOTER ══════════════════════════════════════════════════════════ */
-    footer {
-      position: relative; z-index: 1; border-top: 1px solid var(--line);
-      max-width: 1180px; margin: 0 auto; padding: 2rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-    }
-    footer p { font-family: var(--f-m); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-
-    /* ══ RESPONSIVE ══════════════════════════════════════════════════════ */
-    @media (max-width: 960px) {
-      #hero { grid-template-columns: 1fr; padding-top: 6.5rem; gap: 2.5rem; min-height: 0; }
-      .panel { justify-self: center; }
-      .sec { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 1.8rem; }
-      .sec-hdr { position: static; }
-      .about-grid, .brand-panel, .contact-grid { grid-template-columns: 1fr; }
-      .brand-metrics { border-left: none; border-top: 1px solid var(--line); }
-    }
-    @media (max-width: 720px) {
-      nav { padding: 0.8rem 1.25rem; }
-      .nav-links { gap: 1.1rem; overflow-x: auto; scrollbar-width: none; }
-      .nav-links::-webkit-scrollbar { display: none; }
-      #hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .proj-grid, .pillars { grid-template-columns: 1fr; }
-      .proj-card.span2 { grid-column: span 1; }
-      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-      .spec-row { grid-template-columns: 6rem 1fr; }
-      footer { padding: 1.5rem 1.25rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rise, .rv { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-      .led { animation: none; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -467,7 +36,7 @@
         <b>Electrical Engineer</b> &nbsp;/&nbsp; Product Designer &nbsp;/&nbsp; Maker
       </div>
       <p class="hero-desc rise" style="--d:.28s">
-        Building hardware that ships — from four first-place wins to
+        Building hardware that ships — from four top hackathon awards to
         industrial automation at OPEX Corporation and an assistive robot for
         senior design. International student from Pakistan, studying EE at
         Drexel University with a minor in Product Design.
@@ -481,7 +50,7 @@
     <!-- Kinetic balance mobile: four figures hang from balanced rods. Move the pointer or drag across to tip the beams. -->
     <div class="panel rise" id="panel" style="--d:.3s" aria-label="Summary figures shown as a hanging mobile">
       <svg viewBox="0 0 480 480" role="img" aria-labelledby="mobile-title">
-        <title id="mobile-title">Hanging mobile: 4 first-place wins, 21 months at OPEX, 5 industry terms, 10 projects shown</title>
+        <title id="mobile-title">Hanging mobile: 4 top awards, 21 months at OPEX, 5 industry terms, 11 projects shown</title>
         <defs>
           <pattern id="grille" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="6" cy="6" r="1.5" fill="#C9C5BD"/>
@@ -511,8 +80,8 @@
                 <g transform="translate(0 70)">
                   <circle cx="0" cy="38" r="38" fill="#E8540C"/>
                   <text x="0" y="46" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="26" fill="#F7F5F1">4×</text>
-                  <text x="0" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">FIRST-PLACE</text>
-                  <text x="0" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">WINS</text>
+                  <text x="0" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">TOP</text>
+                  <text x="0" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">AWARDS</text>
                 </g>
               </g>
               <g id="dB" transform="translate(68 0)">
@@ -547,7 +116,7 @@
                 <g transform="translate(0 70)">
                   <circle cx="0" cy="30" r="30" fill="#F7F5F1" stroke="#22211F" stroke-width="2"/>
                   <circle cx="0" cy="30" r="30" fill="url(#grille)" opacity=".9"/>
-                  <text x="0" y="38" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">10</text>
+                  <text x="0" y="38" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="#22211F">11</text>
                   <text x="0" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">PROJECTS</text>
                   <text x="0" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#66635D">SHOWN</text>
                 </g>
@@ -587,31 +156,32 @@
             embedded hardware, robotics, and thoughtful product thinking meet.</p>
           <p>Originally from <strong>Rawalpindi, Pakistan</strong>, I came to Drexel as a
             first-generation international student. I've spent <strong>21 months at
-            OPEX Corporation</strong> across co-op and research roles — building vision
-            systems, running power studies, and designing an integrated conveyor scale on
-            Beckhoff EtherCAT — and I'm the electrical lead on my senior design project,
-            <strong>REACH</strong>, an assistive shelf-retrieval robot.</p>
-          <p>Outside class I serve as a <strong>Drexel Student Ambassador</strong> and
-            <strong>Bambu Lab School Ambassador</strong>, stay active in IEEE, USGA, PSA,
-            and ISU, and run a <strong>small charity back home in Pakistan</strong>
-            supporting students in need.</p>
+            OPEX Corporation</strong> across co-op and research roles, working on machine vision,
+            controls and power for warehouse automation. I'm also the team lead and electrical lead
+            on my senior design project, <strong>REACH</strong>, an assistive shelf-retrieval robot.</p>
+          <p>Outside class I'm a <strong>Bambu Lab School Ambassador</strong> and active in IEEE.
+            I've also served as a Drexel Student Ambassador and in USGA, PSA and ISU, and I run a
+            <strong>small charity back home in Pakistan</strong> supporting students in need.</p>
+          <p class="ai-note"><b>How I work</b>I design, wire, build and test the hardware myself.
+            I use AI coding tools (mostly Claude) to write much of the software, from my own
+            observations and decisions, and I debug it on the hardware. Each project page says where.</p>
 
           <div class="recog-title">Recognition</div>
           <div class="chips">
-            <span class="chip first">NJIT Hackathon · 1st (2026)</span>
+            <span class="chip first">MakeNJIT 2026 · 1st</span>
             <span class="chip first">Iron-Circuit Hackathon · 1st</span>
-            <span class="chip first">DragonHacks 2025 · 1st</span>
+            <span class="chip first">DragonHacks 2025 · Best Hardware Hack</span>
             <span class="chip first">Celebration of Engineering 2025 · 1st</span>
-            <span class="chip">NJIT Hackathon · 2nd (2025)</span>
+            <span class="chip">MakeNJIT 2025 · 2nd</span>
           </div>
           <div class="recog-title">Roles &amp; events</div>
           <div class="chips">
             <span class="chip">DragonHacks Hardware Track Lead</span>
-            <span class="chip">Drexel Ambassador</span>
+            <span class="chip">Drexel Ambassador (past)</span>
             <span class="chip">Bambu Lab Ambassador</span>
             <span class="chip">IEEE Member</span>
-            <span class="chip">USGA Pre-Jr Senator</span>
-            <span class="chip">PSA / ISU</span>
+            <span class="chip">USGA Pre-Jr Senator (past)</span>
+            <span class="chip">PSA / ISU (past)</span>
             <span class="chip">Spectra Founder</span>
             <span class="chip">Viam Robot Sim Jam · NYC</span>
           </div>
@@ -645,205 +215,159 @@
     </div>
     <div class="sec-body">
       <div class="legend rv" aria-label="Status key">
-        <span><span class="em first"><i></i></span>1st place</span>
-        <span><span class="em second"><i></i></span>2nd place</span>
+        <span><span class="em first"><i></i></span>Top award</span>
+        <span><span class="em entry"><i></i></span>Competition entry</span>
         <span><span class="em wip"><i></i></span>In progress</span>
+        <span><span class="em study"><i></i></span>Design studio</span>
         <span><span class="em prop"><i></i></span>Proposal</span>
         <span><span class="em done"><i></i></span>Shipped</span>
         <span><span class="em brand"><i></i></span>Brand</span>
-        <span><span class="em study"><i></i></span>Design studio</span>
       </div>
 
       <div class="proj-grid">
-
-        <div class="proj-card span2 rv">
+        <article class="proj-card rv span2">
+          <a class="shot contain" href="projects/reach.html"><img src="img/reach-assembly.webp" alt="REACH full assembly CAD: drive base, two-rail mast and SO-101 arms" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em wip"><i></i></span>
-            <span class="proj-status">In progress · Senior design · Sep 2026 –</span>
+            <span class="proj-status">In progress · Senior design · Team lead · Fall 2026 –</span>
           </div>
-          <div class="proj-name">REACH — Assistive Shelf-Retrieval Robot</div>
-          <p class="proj-desc">
-            An assistive mobile manipulator — drive base, 4&nbsp;ft lift mast, and robotic arm —
-            that retrieves shelf items for shoppers with limited mobility. As the team's EE, I lead
-            <strong>electrical design and integration</strong>: a
-            <strong>24&nbsp;V multi-rail power system</strong> and a
-            Jetson Orin Nano + Teensy 4.1 control architecture spanning RS-485, CAN, I²C, and GPIO.
-            Hub-motor drive bring-up includes a 50&nbsp;Hz command stream with a 300&nbsp;ms watchdog and
-            laptop teleop. On the software side, the <strong>ROS 2 Jazzy</strong>
-            stack is running on the Jetson, with SO-101 arm integration via ros2_control/MoveIt and a
-            Gazebo simulation underway.
-          </p>
-          <div class="tags">
-            <span class="tag">ROS 2 Jazzy</span><span class="tag">Jetson Orin Nano</span>
-            <span class="tag">Teensy 4.1</span><span class="tag">RS-485</span>
-            <span class="tag">CAN</span><span class="tag">I²C</span>
-            <span class="tag">ros2_control / MoveIt</span><span class="tag">Gazebo</span>
-            <span class="tag">24 V Power Design</span>
+          <h3 class="proj-name">REACH — Assistive Shelf-Retrieval Robot</h3>
+          <p class="proj-desc">A mobile robot that will fetch grocery items from any shelf height for shoppers with limited reach or mobility. I lead the team and the electrical work: power, the Jetson and Teensy control stack, ROS 2, and integration. The drive base now runs from ROS 2 on the floor; the mast and arm come next.</p>
+          <div class="tags"><span class="tag">ROS 2 Jazzy</span><span class="tag">Nav2</span><span class="tag">Jetson Orin Nano</span><span class="tag">Teensy 4.1</span><span class="tag">RS-485</span><span class="tag">Gazebo</span><span class="tag">MuJoCo</span></div>
+          <div class="proj-links"><a class="plink primary" href="projects/reach.html">Read the build</a></div>
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <a class="shot" href="projects/spot-it-sort-it.html"><img src="img/viam-bins-sm.webp" alt="Overhead view of the inspection cell with orange sheet and colored bins" loading="lazy"></a>
+          <div class="proj-body">
+          <div class="proj-top">
+            <span class="em entry"><i></i></span>
+            <span class="proj-status">Hackathon · Viam × Intel · NYC · Nov 2026</span>
+          </div>
+          <h3 class="proj-name">Spot it, sort it</h3>
+          <p class="proj-desc">A robot cell that finds loose bolts, judges each one with an anomaly-detection model on an Intel GPU, and sorts it into good, reject or hold bins. Aligning each crop before inspection is what made the scores separate.</p>
+          <div class="tags"><span class="tag">xArm6</span><span class="tag">RealSense</span><span class="tag">OpenVINO</span><span class="tag">PatchCore</span><span class="tag">Viam</span></div>
+          <div class="proj-links"><a class="plink primary" href="projects/spot-it-sort-it.html">Read the build</a></div>
+          </div>
+        </article>
+        <article class="proj-card rv">
+          <a class="shot" href="projects/pulsebot.html"><img src="img/pulsebot-hero-sm.webp" alt="PulseBot rover with camera, gas sensors and antenna" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em first"><i></i></span>
-            <span class="proj-status">1st place · 50+ teams · NJIT 2026</span>
+            <span class="proj-status">1st place · MakeNJIT 2026 · 50+ teams</span>
           </div>
-          <div class="proj-name">PulseBot</div>
-          <p class="proj-desc">
-            A disaster-response robot that detects survivors by fusing thermal, gas, and
-            ultrasonic sensing on an ESP32-S3. I led development and built the firmware on a
-            FreeRTOS architecture.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32-S3</span><span class="tag">FreeRTOS</span>
-            <span class="tag">Sensor Fusion</span><span class="tag">Thermal</span>
-            <span class="tag">Gas</span><span class="tag">Ultrasonic</span>
+          <h3 class="proj-name">PulseBot</h3>
+          <p class="proj-desc">An omni-wheel rover with a handheld controller, built to go into collapsed structures ahead of first responders and look for signs of survivors with heat, sound, gas and CO2 sensing.</p>
+          <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">ESP-NOW</span><span class="tag">FreeRTOS</span><span class="tag">Sensor fusion</span></div>
+          <div class="proj-links"><a class="plink primary" href="projects/pulsebot.html">Read the build</a></div>
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv span2">
+          <a class="shot" href="projects/tether.html"><img src="img/tether-hero.webp" alt="Tether lamp lit, walnut stem in a white pebble base with a copper-tethered knob" loading="lazy" style="object-position:50% 22%"></a>
+          <div class="proj-body">
+          <div class="proj-top">
+            <span class="em study"><i></i></span>
+            <span class="proj-status">Design studio · PROD 211 · Fall 2026 · Solo</span>
+          </div>
+          <h3 class="proj-name">Tether</h3>
+          <p class="proj-desc">A bedside nightlight where the dimmer knob hangs from the lamp on a twisted copper tether. Three hand-bent LED filaments sit above a CNC-carved walnut stem in a stone-finish pebble base. The circuit is part of the form instead of hidden in a box.</p>
+          <div class="tags"><span class="tag">LED filament</span><span class="tag">PWM dimming</span><span class="tag">CNC walnut</span><span class="tag">3D printing</span></div>
+          <div class="proj-links"><a class="plink primary" href="projects/tether.html">Read the build</a></div>
+          </div>
+        </article>
+        <article class="proj-card rv">
+          <a class="shot" href="img/cradleguard-device.webp"><img src="img/cradleguard-device-sm.webp" alt="CradleGuard prototype boards held at the hackathon" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em first"><i></i></span>
-            <span class="proj-status">1st place · Iron-Circuit Hackathon</span>
+            <span class="proj-status">1st place · Iron-Circuit Hackathon · Team lead</span>
           </div>
-          <div class="proj-name">CradleGuard</div>
-          <p class="proj-desc">
-            A two-part wireless newborn safety monitor: a crib swaddle pod and a parent wristband,
-            linked by ESP-NOW between two ESP32-S3 units. Sensing covers IMU rollover detection,
-            temperature/humidity, moisture, and pulse, with a GC9A01 round display on the
-            wristband. Presented at Drexel's Celebration of Engineering.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32-S3</span><span class="tag">ESP-NOW</span>
-            <span class="tag">IMU</span><span class="tag">Pulse Sensing</span>
-            <span class="tag">GC9A01</span>
+          <h3 class="proj-name">CradleGuard</h3>
+          <p class="proj-desc">A two-part newborn safety monitor: a swaddle-worn pod tracks rollover, temperature, humidity, moisture and pulse, and a wristband alerts parents with a color-coded screen and vibration over ESP-NOW. The demo ran end to end at the five-hour IEEE hackathon. A hackathon prototype, not a medical device.</p>
+          <div class="tags"><span class="tag">ESP32-S3</span><span class="tag">ESP-NOW</span><span class="tag">IMU</span><span class="tag">GC9A01</span></div>
+          
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <a class="shot" href="img/simjam-scene.webp"><img src="img/simjam-scene-sm.webp" alt="REACH in the simulated supermarket aisle" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
-            <span class="em second"><i></i></span>
-            <span class="proj-status">2nd place · NJIT 2025</span>
+            <span class="em entry"><i></i></span>
+            <span class="proj-status">Hackathon · Viam Robot Sim Jam · NYC · Dec 2026</span>
           </div>
-          <div class="proj-name">Plant Pal V1</div>
-          <p class="proj-desc">
-            The original. An end-to-end plant monitoring platform with an OLED display,
-            real-time cloud and database logging, a companion mobile app, and a live web
-            dashboard.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32</span><span class="tag">OLED</span>
-            <span class="tag">Cloud DB</span><span class="tag">Mobile App</span>
-            <span class="tag">Web Dashboard</span>
+          <h3 class="proj-name">REACH Sim Jam</h3>
+          <p class="proj-desc">A one-day simulation of REACH: an SO-101 arm on a 0–870 mm mast fetches a requested item from a three-shelf MuJoCo supermarket. When Viam's motion planner couldn't solve our custom arm, we wrote our own analytic IK, and the first full shelf-to-table fetch worked about 20 minutes later. It passed 5 of 5 runs on the judges' exact commands. Built with Zarar Haroon Khokhar.</p>
+          <div class="tags"><span class="tag">MuJoCo</span><span class="tag">Viam</span><span class="tag">Analytic IK</span><span class="tag">Python</span></div>
+          <div class="proj-links"><a class="plink" href="https://github.com/Bilu54/REACH-simjam" target="_blank" rel="noopener">GitHub</a><a class="plink" href="https://app.viam.com/module/hackathons/reach-simjam" target="_blank" rel="noopener">Viam module</a></div>
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv span2">
+          <a class="shot" href="projects/plant-pal.html"><img src="img/plantpal-v2-hero.webp" alt="Plant Pal V2 room station with round display next to a plant probe" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em first"><i></i></span>
-            <span class="proj-status">1st · DragonHacks 2025<br>1st · Celebration of Engineering 2025</span>
+            <span class="proj-status">2nd · MakeNJIT 2025 → Best Hardware Hack · DragonHacks 2025</span>
           </div>
-          <div class="proj-name">Plant Pal V2</div>
-          <p class="proj-desc">
-            A modular, wireless plant care system built from two independent ESP32 nodes — a soil
-            moisture probe and a weather station with a GC9A01 round display, SHT31
-            temperature/humidity, and MQ9 gas sensing. Nodes talk peer-to-peer over
-            <strong>ESP-NOW</strong>: no router, no cloud.
-          </p>
-          <div class="tags">
-            <span class="tag">ESP32</span><span class="tag">ESP-NOW</span>
-            <span class="tag">SHT31</span><span class="tag">MQ9</span>
-            <span class="tag">TFT_eSPI</span>
+          <h3 class="proj-name">Plant Pal — V1 to V2.1</h3>
+          <p class="proj-desc">Plant health monitoring that grew from one all-in-one probe into separate plant probes and a room station, then a custom PCB I designed and had fabricated. V1 placed 2nd of 30 teams at MakeNJIT 2025. V2 won Best Hardware Hack at DragonHacks 2025 and 1st at Drexel's Celebration of Engineering 2025.</p>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">XIAO ESP32</span><span class="tag">GC9A01</span><span class="tag">Custom PCB</span><span class="tag">Wi-Fi app</span></div>
+          <div class="proj-links"><a class="plink primary" href="projects/plant-pal.html">Read the build</a></div>
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <a class="shot" href="img/drone-frame.webp"><img src="img/drone-frame-sm.webp" alt="450 mm quadcopter frame with motors and wiring on a workbench" loading="lazy"></a>
+          <div class="proj-body">
           <div class="proj-top">
-            <span class="em done"><i></i></span>
-            <span class="proj-status">Hackathon · Track 3 · NYC · Nov 2026</span>
+            <span class="em wip"><i></i></span>
+            <span class="proj-status">In progress · Personal · Nov 2025</span>
           </div>
-          <div class="proj-name">Viam × Intel Robot Hackathon</div>
-          <p class="proj-desc">
-            A robot-arm sorting project for Track 3, "Spot it, sort it", at the
-            <em>Robot Hackathon: Edge of Intelligence</em> — a two-day build in New York.
-            I went with two other Drexel students.
-          </p>
-          <div class="tags">
-            <span class="tag">Robot arm</span><span class="tag">Sorting</span>
-            <span class="tag">Viam</span>
+          <h3 class="proj-name">Drone (LOS quadcopter)</h3>
+          <p class="proj-desc">A few-week build of a 450 mm line-of-sight quad to learn multirotor hardware: F7 flight controller on Betaflight, 4-in-1 ESC, A2212 920 KV motors and a FlySky iBUS receiver. The receiver and all four motors check out on the bench. Arming and throttle response are the open problem before a first hover.</p>
+          <div class="tags"><span class="tag">Betaflight</span><span class="tag">STM32 F7</span><span class="tag">Brushless ESC</span><span class="tag">iBUS</span></div>
+          
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <div class="shot perf-head perf"></div>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em prop"><i></i></span>
             <span class="proj-status">Proposal · element14 challenge</span>
           </div>
-          <div class="proj-name">AutoDock</div>
-          <p class="proj-desc">
-            A submitted proposal for the element14 EZ-EV Smart Transportation Design Challenge:
-            an autonomous robotic EV-charging arm using an SO-ARM100, AprilTag visual servoing,
-            and ADI sensors, with a full BOM and blog cadence plan. Proposal stage — not built.
-          </p>
-          <div class="tags">
-            <span class="tag">SO-ARM100</span><span class="tag">AprilTag</span>
-            <span class="tag">Visual Servoing</span><span class="tag">ADI Sensors</span>
+          <h3 class="proj-name">AutoDock</h3>
+          <p class="proj-desc">A proposal for the element14 EZ-EV Smart Transportation Design Challenge: an autonomous robotic EV-charging arm using an SO-ARM100, AprilTag visual servoing and ADI sensors, with a full BOM and blog plan. Proposal stage, not built.</p>
+          <div class="tags"><span class="tag">SO-ARM100</span><span class="tag">AprilTag</span><span class="tag">Visual servoing</span><span class="tag">ADI sensors</span></div>
+          
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <div class="shot perf-head perf"></div>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em done"><i></i></span>
-            <span class="proj-status">Shipped</span>
+            <span class="proj-status">Shipped · Software</span>
           </div>
-          <div class="proj-name">DebtZero</div>
-          <p class="proj-desc">
-            A zero-install personal finance app delivered as a single HTML file. Tracks income,
-            bills, and debt with avalanche/snowball payoff strategies, budgeting tabs, a payment
-            log, and a credit-utilization dashboard.
-          </p>
-          <div class="tags">
-            <span class="tag">HTML/CSS/JS</span><span class="tag">localStorage</span>
-            <span class="tag">Data Visualization</span>
+          <h3 class="proj-name">DebtZero</h3>
+          <p class="proj-desc">A zero-install personal finance app delivered as a single HTML file. It tracks income, bills and debt with avalanche and snowball payoff plans, budgeting tabs, a payment log and a credit-utilization dashboard.</p>
+          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">localStorage</span><span class="tag">Data visualization</span></div>
+          
           </div>
-        </div>
-
-        <div class="proj-card rv">
+        </article>
+        <article class="proj-card rv">
+          <div class="shot perf-head perf"></div>
+          <div class="proj-body">
           <div class="proj-top">
             <span class="em brand"><i></i></span>
             <span class="proj-status">Brand in development</span>
           </div>
-          <div class="proj-name">Spectra</div>
-          <p class="proj-desc">
-            A long-term hardware brand: polished STEM development kits and boards that make
-            hardware education accessible to young engineers. Near-term goal is one
-            production-quality product worth pitching.
-          </p>
-          <div class="tags">
-            <span class="tag">Product Design</span><span class="tag">Fusion 360</span>
-            <span class="tag">STEM Education</span>
+          <h3 class="proj-name">Spectra</h3>
+          <p class="proj-desc">A long-term hardware brand: polished STEM development kits and boards that make hardware education accessible to young engineers. The near-term goal is one production-quality product worth pitching.</p>
+          <div class="tags"><span class="tag">Product design</span><span class="tag">Fusion 360</span><span class="tag">STEM education</span></div>
+          
           </div>
-        </div>
-
-        <div class="proj-card span2 rv">
-          <div class="proj-top">
-            <span class="em study"><i></i></span>
-            <span class="proj-status">Design studio · PROD 211 · Fall 2026</span>
-          </div>
-          <div class="proj-name">Interactive Lighting Fixture</div>
-          <p class="proj-desc">
-            My PROD 211 final project, where the electronics are part of the form instead of hidden
-            inside it. A mesh of <strong>Adafruit nOOds</strong> (flexible 12&nbsp;V LED filament) with metal
-            bead nodes, an S-curved stem, and a tilted pebble-shaped base that is 3D printed and
-            finished with spackle for texture, with a USB-C panel connector and a weighted cavity.
-            It's a bedside nightlight. The balance and movement come from mischer'traxler's
-            LeveL&nbsp;II light mobile, and the discipline from Dieter Rams and Braun.
-          </p>
-          <div class="tags">
-            <span class="tag">Adafruit nOOds</span><span class="tag">12 V LED filament</span>
-            <span class="tag">3D printing</span><span class="tag">Product design</span>
-          </div>
-        </div>
-
+        </article>
       </div>
     </div>
   </section>
@@ -868,10 +392,9 @@
               <div class="sub-date">Oct 2026 – Present</div>
               <div class="sub-title">Research Intern<em>CURRENT</em></div>
               <ul class="exp-list">
-                <li>Developing the electrical design for an <strong>integrated conveyor scale</strong> — weighing in motion on flat belts, at rest on cleated belts — as an assemble-to-order option and field retrofit kit under a $2,000 target cost</li>
-                <li>Specified a four-load-cell weighing architecture on a Beckhoff EtherCAT stack (EK1101 coupler, EL3356 strain-gauge terminal, EL9510 excitation supply) and wired the bench prototype</li>
-                <li>Wrote the <strong>TwinCAT 3</strong> scale PLC program from scratch; the software team uses it as their reference and integrates through the exported ENI file</li>
-                <li>Planned my own scope as a Jira epic: BOM, power study, harness design, calibration procedure, and retrofit kit</li>
+                <li>Electrical engineering on an <strong>integrated weighing system</strong> for a conveyor: wired and brought up the bench prototype on a Beckhoff EtherCAT load-cell stack, then calibrated and tested it on a machine</li>
+                <li>Wrote the <strong>TwinCAT 3</strong> PLC program for stability detection, auto-tare and weight capture; the software team integrates against it</li>
+                <li>Planned my own scope as a Jira epic: BOM, power study, harness design, calibration procedure and retrofit kit</li>
               </ul>
             </div>
 
@@ -879,17 +402,14 @@
               <div class="sub-date">Mar – Sep 2026</div>
               <div class="sub-title">Electrical Engineer Co-op</div>
               <ul class="exp-list">
-                <li>Built a <strong>camera-based tray-presence detection</strong> system to replace a commercial vision sensor on an induction conveyor, targeting ~87% cost reduction, on a single vision codebase designed to extend to other problems</li>
-                <li>Per-pixel empty-tray baseline differencing with morphological cleanup — no machine learning; evaluated and ruled out brightness averaging, frame differencing, blob, and edge detection</li>
-                <li>Validated with <strong>zero false positives over ~14 hours</strong> (5,032 samples) on an OpenMV proof of concept; a parallel Raspberry Pi 5 track detected 28/28 items with 0/62 false positives at ~3&nbsp;ms/frame</li>
-                <li>Designed the integration path: pulse trigger input and opto-isolated 24&nbsp;V outputs into TwinCAT BOOLs with a 300&nbsp;ms debounce</li>
-                <li>Ran a <strong>power study</strong> for a four-scanner barcode cabinet, measuring continuous and inrush current with a scope and current probe to size the PSU and DIN-rail DC breaker protection</li>
-                <li>Recommended strut channel with spring nuts for DIN rail and wireway mounting, and prototyped Wi-Fi UART debug access to an ACT tote board</li>
+                <li>Built a <strong>low-cost smart camera for conveyor item detection</strong> with classical vision (no machine learning), covering camera firmware, detection testing, lighting experiments and PLC integration</li>
+                <li>Ran a <strong>power study</strong> for a multi-scanner cabinet, measuring continuous and inrush current with an oscilloscope and current probe to size a shared supply and breaker protection</li>
+                <li>Proposed an ESP32 controller that drives a remote LED strip from PLC outputs, so the controls team needs no new protocol (design proposal)</li>
               </ul>
               <div class="tags" style="margin-top:.75rem;">
-                <span class="tag">OpenMV</span><span class="tag">Raspberry Pi 5</span>
+                <span class="tag">MicroPython</span><span class="tag">Python</span>
                 <span class="tag">TwinCAT 3</span><span class="tag">EtherCAT</span>
-                <span class="tag">Oscilloscope</span><span class="tag">Power Sizing</span>
+                <span class="tag">Oscilloscope</span><span class="tag">Power sizing</span>
               </div>
             </div>
 
@@ -926,7 +446,7 @@
       </div>
 
       <div class="exp-item rv">
-        <div class="exp-date"><b>Ongoing</b></div>
+        <div class="exp-date"><b>Past</b></div>
         <div>
           <div class="exp-role">Student Ambassador</div>
           <div class="exp-org">Drexel University</div>

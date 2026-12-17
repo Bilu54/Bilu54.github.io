@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REACH — Bilal</title>
+  <meta name="description" content="An assistive mobile robot that will fetch grocery items from any shelf height for shoppers with limited mobility or reach. I&#x27;m the team lead and the electrical lead.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="nav-logo" href="../index.html">Bilal<i></i></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a class="active" href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="cs">
+    <a class="cs-back" href="../index.html#projects">← All projects</a>
+    <header class="cs-head">
+      <div>
+        <div class="cs-status"><span class="em wip"><i></i></span>In progress · Drexel Senior Design · Fall 2026 – Spring 2027</div>
+        <h1 class="cs-title">REACH<span>.</span></h1>
+        <p class="cs-lede">An assistive mobile robot that will fetch grocery items from any shelf height for shoppers with limited mobility or reach. I'm the team lead and the electrical lead.</p>
+        
+      </div>
+      <dl class="cs-meta spec">
+        <div class="spec-head"><span>project.spec</span><span><i class="led"></i>Active</span></div>
+        <div class="spec-row"><dt>Role</dt><dd>Team lead · electrical architecture, power and safety, ROS 2, navigation and system integration</dd></div><div class="spec-row"><dt>Team</dt><dd>Four: me, Vedita, Ilysia and Shiven</dd></div><div class="spec-row"><dt>Compute</dt><dd>Jetson Orin Nano Super (ROS 2) + Teensy 4.1 (real-time)</dd></div><div class="spec-row"><dt>Stack</dt><dd>ROS 2 Jazzy, Nav2, slam_toolbox, Gazebo, MuJoCo, RS-485</dd></div><div class="spec-row"><dt>Status</dt><dd>Drive base runs from ROS 2; mast and arm in progress</dd></div>
+      </dl>
+    </header>
+
+    <figure class="cs-hero contain">
+      <a href="../img/reach-assembly.webp" data-cap="Full-robot assembly concept: drive base, two-rail mast and SO-101 arm. CAD by Shiven."><img src="../img/reach-assembly.webp" alt="Full-robot assembly concept: drive base, two-rail mast and SO-101 arm. CAD by Shiven."></a>
+      <figcaption>Full-robot assembly concept: drive base, two-rail mast and SO-101 arm. CAD by Shiven.</figcaption>
+    </figure>
+
+<section class="cs-sec"><h2>The problem</h2><div class="body"><p>Shoppers with limited mobility, reach or hand dexterity often need a caregiver or a store employee to get items off shelves.</p><p>Navigation aids can help someone find a product, but they don't solve the retrieval step. REACH is meant to handle that last step from a voice or touchscreen request.</p></div></section>
+<section class="cs-sec"><h2>How it works</h2><div class="body"><p>The drive path that runs today:</p><div class="chain"><span>Keyboard / Nav2</span><i></i><span>/cmd_vel</span><i></i><span class="hot">base_node (ROS 2)</span><i></i><span>USB serial</span><i></i><span class="hot">Teensy 4.1</span><i></i><span>RS-485</span><i></i><span>Hub motors</span></div><ul class="exp-list"><li>Two control layers: a <strong>Jetson Orin Nano Super</strong> runs ROS 2, and a <strong>Teensy 4.1</strong> handles real-time motor commands.</li><li>Two watchdogs: my ROS node stops the base after 0.6 s without a command, and the Teensy stops the wheels after 300 ms.</li><li>Wheel speed and IMU heading feed a first version of odometry on <code>/odom</code>.</li><li>In simulation, the robot maps a Gazebo grocery aisle with lidar and drives to a goal with Nav2.</li><li>Planned retrieval: drive to the shelf, find the product, raise the arm on a telescoping mast, grasp, verify and hand over. The robot never drives and manipulates at the same time.</li></ul></div></section>
+<section class="cs-sec"><h2>What I built</h2><div class="body"><ul class="exp-list"><li>Brought up the two hub motors, a time-of-flight sensor and the IMU on the Teensy.</li><li>Set up the Jetson (JetPack, NVMe boot) and the ROS 2 workspace.</li><li>Wrote the <code>base_node</code> that turns <code>/cmd_vel</code> into motor commands over serial.</li><li>Got mapping and Nav2 point-to-point driving running in Gazebo.</li><li>Drove the real base from ROS 2.</li></ul></div></section>
+<section class="cs-sec"><h2>Results so far</h2><div class="body"><div class="stats"><div class="stat"><b>Dec 16</b><span>First drive of the real base on the floor from ROS 2.</span></div><div class="stat"><b>50 <em>Hz</em></b><span>Motor command rate. Replies came back in about 6 ms and 11 ms through the USB adapter.</span></div><div class="stat"><b>±15 <em>mm</em></b><span>Time-of-flight 8×8 reading stability against a background about 1.5 m away. That's stability, not accuracy.</span></div></div><p>The first odometry run reported 1.013 m against about 1.20 m on a tape measure, before any calibration. One wheel also slipped until I added ballast. Both are the next things to fix.</p></div></section>
+<section class="cs-sec"><h2>Hardest problem</h2><div class="body"><div class="story"><p>The Teensy couldn't get a reply from the hub motors through a MAX3485 RS-485 module, even after wiring and polarity changes.</p><p>I put a separate USB-RS485 adapter on the same bus as a passive sniffer. The motor answered the adapter with valid frames, but the Teensy's frames never reached the bus cleanly, so the fault was on the Teensy and module side.</p><p>I never found the module's exact fault. I replaced it with the working adapter on the Teensy's USB host port, and both motors then ran on one bus.</p></div></div></section>
+<section class="cs-sec"><h2>Gallery</h2><div class="body"><div class="gallery"><figure><a href="../img/reach-base-cad.webp" data-cap="Drive base frame with two hub motors and casters. CAD by Shiven."><img src="../img/reach-base-cad-sm.webp" alt="Drive base frame with two hub motors and casters. CAD by Shiven." loading="lazy"></a><figcaption>Drive base frame with two hub motors and casters. CAD by Shiven.</figcaption></figure><figure><a href="../img/reach-rviz.webp" data-cap="Base URDF in RViz with TF frames."><img src="../img/reach-rviz-sm.webp" alt="Base URDF in RViz with TF frames." loading="lazy"></a><figcaption>Base URDF in RViz with TF frames.</figcaption></figure><figure><a href="../img/reach-arm-sim.webp" data-cap="SO-101 arm in MuJoCo reaching for a target."><img src="../img/reach-arm-sim-sm.webp" alt="SO-101 arm in MuJoCo reaching for a target." loading="lazy"></a><figcaption>SO-101 arm in MuJoCo reaching for a target.</figcaption></figure><figure><a href="../img/simjam-scene.webp" data-cap="REACH in a simulated supermarket aisle, from the Viam Sim Jam."><img src="../img/simjam-scene-sm.webp" alt="REACH in a simulated supermarket aisle, from the Viam Sim Jam." loading="lazy"></a><figcaption>REACH in a simulated supermarket aisle, from the Viam Sim Jam.</figcaption></figure></div></div></section>
+<section class="cs-sec"><h2>What's next</h2><div class="body"><ul class="exp-list"><li>Calibrate the wheel size, then run the real lidar and Nav2 on the physical base.</li><li>Move to battery power, then add the mast and arm for a first full retrieval.</li></ul></div></section>
+<section class="cs-sec"><h2>Credits</h2><div class="body"><p>Senior design team: Vedita, Ilysia and Shiven. Mechanical design and CAD by Shiven.</p><p>Much of the code was written with an AI assistant (Claude). I ran, tested and debugged it on the hardware.</p><p>Related: a one-day simulation of REACH built at the <a href="../index.html#projects">Viam Robot Sim Jam</a>.</p></div></section>
+
+    <div class="cs-next">
+      <a class="cs-back" href="plant-pal.html">← Plant Pal</a>
+      <a class="cs-back" href="spot-it-sort-it.html">Spot it, sort it →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Bilal — Built with intention</p>
+    <p>Drexel University · Philadelphia, PA</p>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img alt=""><p></p></div>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), im = lb.querySelector('img'), cap = lb.querySelector('p');
+  document.querySelectorAll('a[data-cap]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); im.src = a.getAttribute('href'); im.alt = a.dataset.cap;
+      cap.textContent = a.dataset.cap; lb.classList.add('on');
+    });
+  });
+  function close() { lb.classList.remove('on'); im.removeAttribute('src'); }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
