@@ -3,11 +3,14 @@
 #  Add a line under items: to add a skill. Use " · " to put two on one line.
 # ─────────────────────────────────────────────────────────────────────
 
+
 - title: Hardware & test
   items:
   - ESP32 / S3 / XIAO · Arduino
   - Teensy 4.1 · Jetson Orin Nano
   - OpenMV · Raspberry Pi · MSPM0
+  - Beckhoff PLC & I/O
+  - Cognex vision
   - Gas, ToF, IMU & load-cell sensors
   - PCB design · circuit prototyping
   - Servo, stepper & motor control
@@ -25,21 +28,25 @@
   - Encoders · speed control
 - title: Software, robotics & vision
   items:
+  - Python · C / C++ · MicroPython
+  - Embedded C · FreeRTOS
+  - VHDL
+  - MATLAB / Simulink
   - ROS 2 Jazzy · ros2_control
   - MoveIt · Nav2 · RViz
   - Gazebo · MuJoCo · Viam
-  - Embedded C / C++ · FreeRTOS
-  - Python · MicroPython
-  - Linux · Git
   - Machine vision · OpenVINO
-  - Simulink · HTML / CSS
+  - Linux · Git
+  - Jira · HTML / CSS
 - title: Design & fabrication
   items:
+  - Altium Designer
   - Autodesk Fusion 360 · Inventor
+  - Shapr3D
   - Product design
+  - 3D printing
+  - Laser cutting
   - CNC routing
   - Plaster mold making · casting
-  - 3D printing
-  - Soldering · perfboard
-  - Wiring harnesses
+  - Soldering · wiring harnesses
   - Rapid prototyping
