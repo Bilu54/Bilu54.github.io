@@ -390,6 +390,15 @@ html[data-color="dark"] .deco .d { opacity:.28; }
 .sk-head .subt { margin-top:1.2rem; font-size:1.15rem; max-width:16ch; }
 @media (max-width: 1000px) { .sk-wrap { grid-template-columns:1fr; gap:1.6rem; } .sk-head { position:static; } .sk-head .subt { max-width:none; } }
 
+/* skills: four wide cards, two-column lists */
+.sk-wrap .skills { grid-template-columns:repeat(2, 1fr); }
+.sk-wrap .skill ul { columns:2; column-gap:2rem; }
+.sk-wrap .skill li { break-inside:avoid; border-bottom:1px solid var(--line); }
+.sk-wrap .skill li:last-child { border-bottom:1px solid var(--line); }
+.sk-wrap .skill ul { margin-bottom:1.5rem; }
+@media (max-width: 1000px) { .sk-wrap .skills { grid-template-columns:1fr; } }
+@media (max-width: 560px) { .sk-wrap .skill ul { columns:1; } }
+
 /* ── sun / moon theme switch ── */
 .switch .trk, .switch i > span { clip:auto; overflow:visible; }
 .switch { width:56px; height:30px; border-radius:15px; border:1px solid var(--ink); background:var(--panel); position:relative; cursor:pointer; padding:0; flex:none; }
