@@ -26,8 +26,8 @@
   - electronics
   badge: In build · senior design
   badge_style: wip
-  photo: reach-gazebo.webp
-  photo_focus: 50% 50%
+  photo: reach-cover.webp
+  photo_focus: 78% 50%
   wide: true
   points:
   - 'Team lead and electrical lead: power, the Jetson and Teensy stack, ROS 2 and integration'
@@ -76,8 +76,8 @@
   - robotics
   badge: Viam × Intel hackathon
   badge_style: entry
-  photo: viam-bins.webp
-  photo_focus: 50% 50%
+  photo: spot-cover.webp
+  photo_focus: 55% 50%
   wide: false
   points:
   - Finds loose bolts and judges each with anomaly detection on an Intel GPU
@@ -128,8 +128,8 @@
   - electronics
   badge: 1st · Iron-Circuit Hackathon
   badge_style: first
-  photo: cradleguard-device.webp
-  photo_focus: 50% 50%
+  photo: cradleguard-cover.webp
+  photo_focus: 50% 40%
   wide: false
   points:
   - A swaddle-worn pod tracks rollover, temperature, moisture and pulse
@@ -152,9 +152,9 @@
   - product
   badge: Autodesk Hardware Track · DragonHacks 2025
   badge_style: first
-  photo: plantpal-v2-hero.webp
-  photo_focus: 55% 45%
-  wide: true
+  photo: plantpal-cover.webp
+  photo_focus: 45% 50%
+  wide: false
   points:
   - V1 placed 2nd at MakeNJIT 2025
   - V2 split into plant probes and a room station; 1st at Celebration of Engineering 2025
@@ -178,7 +178,7 @@
   badge_style: entry
   photo: simjam-scene.webp
   photo_focus: 50% 50%
-  wide: false
+  wide: true
   points:
   - An SO-101 arm on a 0–870 mm mast fetches items in a MuJoCo supermarket
   - When the motion planner couldn't solve our arm, we wrote analytic IK
