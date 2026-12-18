@@ -1,55 +1,77 @@
 # ─────────────────────────────────────────────────────────────────────
-#  SKILLS — one card per group, shown three across.
+#  SKILLS — one card per group, three across. Nine cards fill a 3 × 3 grid.
 #  Add a line under items: to add a skill. Use " · " to put two on one line.
 #  Add a whole new group by copying a "- title:" block.
 # ─────────────────────────────────────────────────────────────────────
 
 - title: Hardware
   items:
-  - ESP32 / ESP32-S3 · Arduino
-  - Teensy 4.1 · NVIDIA Jetson
-  - OpenMV · Raspberry Pi
-  - Thermal, gas, ToF & load-cell sensing
-  - Servo / motor control
-  - PCB design · Circuit prototyping
-  - Oscilloscope · Current probing
+  - ESP32 / ESP32-S3 / XIAO · Arduino
+  - Teensy 4.1 · NVIDIA Jetson Orin Nano
+  - OpenMV · Raspberry Pi · MSPM0
+  - Thermal, gas, CO2, ToF & load-cell sensing
+  - IMU · pulse · moisture sensing
+  - PCB design · circuit prototyping
+- title: Power & test
+  items:
+  - Power distribution · supply sizing
+  - Inrush & continuous current studies
+  - Breaker & protection sizing
+  - Solid-state relays · E-stop chains
+  - Oscilloscope · current probing
+  - Servo, stepper & motor control
 - title: Protocols & controls
   items:
   - Beckhoff TwinCAT 3
   - EtherCAT (EK / EL terminals)
-  - RS-485 · CAN · I²C · SPI
+  - RS-485 · CAN · I²C · SPI · UART
   - ESP-NOW · Wi-Fi · BLE
   - ADS / pyads · RS-232
-  - Allen-Bradley PLC
-- title: Software & robotics
+  - Allen-Bradley PLC · encoders
+- title: Robotics
   items:
-  - ROS 2 Jazzy · ros2_control / MoveIt
-  - Gazebo · MuJoCo · Linux / Ubuntu
+  - ROS 2 Jazzy · ros2_control
+  - MoveIt · Nav2 · RViz
+  - Gazebo · MuJoCo
+  - Viam platform
+  - Analytic inverse kinematics
+  - xArm6 · SO-101 arms
+- title: Software
+  items:
   - Embedded C / C++ · FreeRTOS
   - Python · MicroPython
+  - Linux / Ubuntu
   - Simulink (machines & transformers)
-  - HTML / CSS / JavaScript · Git
+  - HTML / CSS / JavaScript
+  - Git · GitHub
+- title: Vision & AI
+  items:
+  - Classical machine vision
+  - OpenVINO · Intel GPU inference
+  - Anomaly detection
+  - Intel RealSense depth
+  - Camera & lighting experiments
 - title: Design & CAD
   items:
   - Autodesk Fusion 360 · Inventor
   - Product design thinking
   - Concept sketching · pencil & marker
-  - Form studies · physical models
-  - Process books · presentation posters
-  - Jira · rapid prototyping
+  - Line, plane & volume form studies
+  - Process books · 11×17 posters
+  - Decision matrices · Jira
 - title: Fabrication & making
   items:
   - CNC routing · walnut and hardwood
   - Plaster mold making · casting
   - 3D printing (Bambu Lab)
-  - Soldering · perfboard · hand wiring
-  - Wiring harnesses
-  - Hand-bent LED filament
+  - Spackle & surface finishing
+  - Soldering · perfboard · panel wiring
+  - Wiring harnesses · LED filament
 - title: Leadership
   items:
-  - Hackathon track lead
+  - Hackathon track lead · team lead
   - Student government (USGA)
   - Event coordination
-  - Content creation
+  - Content creation (bilal.diary)
   - Int'l student mentorship
   - Public speaking
