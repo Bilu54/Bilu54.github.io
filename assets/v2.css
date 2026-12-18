@@ -389,3 +389,22 @@ html[data-color="dark"] .deco .d { opacity:.28; }
 .sk-lbl { font-family:var(--f-m); font-size:.74rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); margin:0; }
 .sk-head .subt { margin-top:1.2rem; font-size:1.15rem; max-width:16ch; }
 @media (max-width: 1000px) { .sk-wrap { grid-template-columns:1fr; gap:1.6rem; } .sk-head { position:static; } .sk-head .subt { max-width:none; } }
+
+/* ── sun / moon theme switch ── */
+.switch .trk, .switch i > span { clip:auto; overflow:visible; }
+.switch { width:56px; height:30px; border-radius:15px; border:1px solid var(--ink); background:var(--panel); position:relative; cursor:pointer; padding:0; flex:none; }
+.switch svg { width:100%; height:100%; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.switch .trk { position:absolute; top:7px; width:14px; height:14px; color:var(--muted); opacity:.75; transition:opacity .2s; }
+.switch .trk-sun { left:8px; } .switch .trk-moon { right:8px; }
+.switch i { position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:var(--acc); color:#fff;
+  display:grid; place-items:center; transition:transform .3s cubic-bezier(.2,.7,.2,1), background .3s; box-shadow:0 1px 2px rgba(0,0,0,.25); }
+.switch i > span { position:absolute; width:14px; height:14px; transition:opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.switch .k-sun { opacity:1; transform:rotate(0); } .switch .k-moon { opacity:0; transform:rotate(-60deg); }
+.switch .k-moon svg { fill:currentColor; stroke:none; }
+.switch .trk-moon svg { fill:currentColor; stroke:none; }
+html[data-color="dark"] .switch i { transform:translateX(26px); background:#E8ECF0; color:#10151B; }
+html[data-color="dark"] .switch .k-sun { opacity:0; transform:rotate(60deg); }
+html[data-color="dark"] .switch .k-moon { opacity:1; transform:rotate(0); }
+.switch .trk-sun { opacity:0; } html[data-color="dark"] .switch .trk-sun { opacity:.75; } html[data-color="dark"] .switch .trk-moon { opacity:0; }
+.switch:hover i { box-shadow:0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent); }
+@media (prefers-reduced-motion: reduce) { .switch i, .switch i > span { transition:none; } }
