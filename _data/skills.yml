@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────
+#  SKILLS — one card per group, shown three across.
+#  Add a line under items: to add a skill. Use " · " to put two on one line.
+#  Add a whole new group by copying a "- title:" block.
+# ─────────────────────────────────────────────────────────────────────
+
+- title: Hardware
+  items:
+  - ESP32 / ESP32-S3 · Arduino
+  - Teensy 4.1 · NVIDIA Jetson
+  - OpenMV · Raspberry Pi
+  - Thermal, gas, ToF & load-cell sensing
+  - Servo / motor control
+  - PCB design · Circuit prototyping
+  - Oscilloscope · Current probing
+- title: Protocols & controls
+  items:
+  - Beckhoff TwinCAT 3
+  - EtherCAT (EK / EL terminals)
+  - RS-485 · CAN · I²C · SPI
+  - ESP-NOW · Wi-Fi · BLE
+  - ADS / pyads · RS-232
+  - Allen-Bradley PLC
+- title: Software & robotics
+  items:
+  - ROS 2 Jazzy · ros2_control / MoveIt
+  - Gazebo · MuJoCo · Linux / Ubuntu
+  - Embedded C / C++ · FreeRTOS
+  - Python · MicroPython
+  - Simulink (machines & transformers)
+  - HTML / CSS / JavaScript · Git
+- title: Design & CAD
+  items:
+  - Autodesk Fusion 360 · Inventor
+  - Product design thinking
+  - Concept sketching · pencil & marker
+  - Form studies · physical models
+  - Process books · presentation posters
+  - Jira · rapid prototyping
+- title: Fabrication & making
+  items:
+  - CNC routing · walnut and hardwood
+  - Plaster mold making · casting
+  - 3D printing (Bambu Lab)
+  - Soldering · perfboard · hand wiring
+  - Wiring harnesses
+  - Hand-bent LED filament
+- title: Leadership
+  items:
+  - Hackathon track lead
+  - Student government (USGA)
+  - Event coordination
+  - Content creation
+  - Int'l student mentorship
+  - Public speaking

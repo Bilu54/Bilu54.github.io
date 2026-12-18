@@ -358,3 +358,20 @@ html[data-color="dark"] .deco .d { opacity:.28; }
   *, *::before, *::after { animation:none !important; transition:none !important; }
   html { scroll-behavior:auto; }
 }
+
+/* ── skills: cards from the first site ── */
+.skills { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.1rem; }
+.skill { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; transition:transform .25s var(--ease), box-shadow .25s; }
+.skill:hover { transform:translateY(-3px); box-shadow:0 10px 24px -16px rgba(0,0,0,.35); }
+.skill::before { content:''; display:block; height:44px; border-bottom:1px solid var(--line);
+  background-image:radial-gradient(circle, color-mix(in srgb, var(--muted) 55%, transparent) 1.2px, transparent 1.6px);
+  background-size:14px 14px; background-position:4px 4px; }
+.skill h3 { display:flex; align-items:center; gap:.75rem; margin:1.5rem 1.6rem .6rem; font-family:var(--f-m); font-weight:600;
+  font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; }
+.skill h3 i { width:12px; height:12px; border-radius:50%; border:2px solid var(--ink); flex:none; transition:background .2s, border-color .2s; }
+.skill:hover h3 i { background:var(--acc); border-color:var(--acc); }
+.skill ul { list-style:none; margin:0 1.6rem 1.4rem; padding:0; }
+.skill li { padding:.72rem 0; border-bottom:1px solid var(--line); font-size:.98rem; }
+.skill li:last-child { border-bottom:0; }
+@media (max-width: 1000px) { .skills { grid-template-columns:1fr 1fr; } }
+@media (max-width: 640px) { .skills { grid-template-columns:1fr; } }
