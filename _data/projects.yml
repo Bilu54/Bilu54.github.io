@@ -1,0 +1,195 @@
+# ─────────────────────────────────────────────────────────────────────
+#  PROJECTS — the cards under "Selected work", in this order.
+#  Edit text freely, then click "Commit changes". The site updates in about a minute.
+#
+#  title        Project name
+#  kind         One line under the name
+#  filters      Any of: robotics, electronics, product  (drives the filter chips)
+#  badge        The little status label, e.g. "1st · MakeNJIT 2026"
+#  badge_style  first = orange dot (a win) · wip = green pulsing dot (in build)
+#               entry = grey dot · study = grey dot (class or studio work)
+#  photo        File name inside the img/ folder
+#  photo_focus  Which part of the photo stays in view when cropped: "50% 50%" is centre
+#  wide         true = card spans two columns (use for two cards at most)
+#  points       Up to three bullets (the grid shows the first two)
+#  chain        Optional signal chain shown as pills
+#  tags         Short tool and part names
+#  links        First link to a page in projects/ becomes "Read the full build"
+#
+#  Model numbers (EE-01, EE-02 ...) count up automatically from the order below.
+# ─────────────────────────────────────────────────────────────────────
+
+- title: REACH
+  kind: Assistive shelf-retrieval robot
+  filters:
+  - robotics
+  - electronics
+  badge: In build · senior design
+  badge_style: wip
+  photo: reach-gazebo.webp
+  photo_focus: 50% 50%
+  wide: true
+  points:
+  - 'Team lead and electrical lead: power, the Jetson and Teensy stack, ROS 2 and integration'
+  - Two power chains with a solid-state relay, E-stop and a Teensy enable line
+  - Drive base runs from ROS 2 at 50 Hz; first floor drive on Dec 16
+  tags:
+  - ROS 2
+  - Nav2
+  - Jetson Orin Nano
+  - Teensy 4.1
+  - RS-485
+  links:
+  - label: Read the full build
+    url: projects/reach.html
+- title: PulseBot
+  kind: Search-and-rescue rover
+  filters:
+  - robotics
+  - electronics
+  badge: 1st · MakeNJIT 2026
+  badge_style: first
+  photo: pulsebot-hero.webp
+  photo_focus: 50% 58%
+  wide: false
+  points:
+  - Omni-wheel rover that goes into collapsed structures ahead of first responders
+  - Looks for survivors with heat, sound, gas and CO2 sensing; CO2 worked in the demo
+  - Handheld controller over ESP-NOW; autonomous mode is still a prototype
+  chain:
+  - Sensors
+  - ESP32-S3
+  - ESP-NOW
+  - Handheld
+  tags:
+  - ESP32-S3
+  - ESP-NOW
+  - Sensor fusion
+  links:
+  - label: Read the full build
+    url: projects/pulsebot.html
+  - label: Devpost
+    url: https://devpost.com/software/pulse-bot-67cegz
+- title: Spot it, sort it
+  kind: Defect-sorting robot cell
+  filters:
+  - robotics
+  badge: Viam × Intel hackathon
+  badge_style: entry
+  photo: viam-bins.webp
+  photo_focus: 50% 50%
+  wide: false
+  points:
+  - Finds loose bolts and judges each with anomaly detection on an Intel GPU
+  - Sorts into good, reject and hold bins with an xArm6
+  - Aligning each crop before inspection is what made the scores separate
+  tags:
+  - xArm6
+  - RealSense
+  - OpenVINO
+  - Viam
+  links:
+  - label: Read the full build
+    url: projects/spot-it-sort-it.html
+  - label: Video
+    url: https://lnkd.in/p/enrujaZy
+  - label: GitHub
+    url: https://github.com/Bilu54/viam-spot-it-sort-it
+- title: Tether
+  kind: Bedside lamp
+  filters:
+  - product
+  - electronics
+  badge: Product design studio
+  badge_style: study
+  photo: tether-hero.webp
+  photo_focus: 50% 30%
+  wide: false
+  points:
+  - The dimmer knob hangs from the lamp on a twisted copper tether
+  - Three hand-bent LED filaments with PWM dimming
+  - CNC-carved walnut stem in a stone-finish pebble base
+  chain:
+  - USB-C
+  - Buck
+  - PWM
+  - Filaments
+  tags:
+  - LED filament
+  - PWM
+  - CNC
+  - 3D printing
+  links:
+  - label: Read the full build
+    url: projects/tether.html
+- title: CradleGuard
+  kind: Newborn safety monitor
+  filters:
+  - electronics
+  badge: 1st · Iron-Circuit Hackathon
+  badge_style: first
+  photo: cradleguard-device.webp
+  photo_focus: 50% 50%
+  wide: false
+  points:
+  - A swaddle-worn pod tracks rollover, temperature, moisture and pulse
+  - A wristband alerts parents over ESP-NOW with color and vibration
+  - Ran end to end in a five-hour IEEE hackathon. A prototype, not a medical device
+  chain:
+  - Pod
+  - ESP32-S3
+  - ESP-NOW
+  - Wristband
+  tags:
+  - ESP32-S3
+  - ESP-NOW
+  - IMU
+  links: []
+- title: Plant Pal
+  kind: Plant monitor, V1 to V2.1
+  filters:
+  - electronics
+  - product
+  badge: Autodesk Hardware Track · DragonHacks 2025
+  badge_style: first
+  photo: plantpal-v2-hero.webp
+  photo_focus: 55% 45%
+  wide: true
+  points:
+  - V1 placed 2nd at MakeNJIT 2025
+  - V2 split into plant probes and a room station; 1st at Celebration of Engineering 2025
+  - V2.1 is a custom PCB I designed and had fabricated
+  tags:
+  - ESP32
+  - GC9A01
+  - Custom PCB
+  links:
+  - label: Read the full build
+    url: projects/plant-pal.html
+  - label: Devpost V1
+    url: https://devpost.com/software/plant-pal-tpl7e4
+  - label: Devpost V2
+    url: https://devpost.com/software/plant-pal-4d8lw2
+- title: REACH Sim Jam
+  kind: One-day simulation build
+  filters:
+  - robotics
+  badge: Viam Robot Sim Jam · NYC
+  badge_style: entry
+  photo: simjam-scene.webp
+  photo_focus: 50% 50%
+  wide: false
+  points:
+  - An SO-101 arm on a 0–870 mm mast fetches items in a MuJoCo supermarket
+  - When the motion planner couldn't solve our arm, we wrote analytic IK
+  - 5 of 5 runs on the judges' commands. Built with Zarar Haroon Khokhar
+  tags:
+  - MuJoCo
+  - Viam
+  - Analytic IK
+  - Python
+  links:
+  - label: Video
+    url: https://lnkd.in/p/e8e55i4C
+  - label: GitHub
+    url: https://github.com/Bilu54/REACH-simjam

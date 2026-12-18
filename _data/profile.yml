@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────────────
+#  PROFILE — the top of the page, your story, and the contact links.
+#  resume: put the PDF in the assets/ folder and write its name here,
+#          e.g. resume: Muhammad_Bilal_Resume.pdf  (leave empty to show "coming soon")
+# ─────────────────────────────────────────────────────────────────────
+
+eyebrow: Electrical Engineering · Drexel University · Class of 2027
+name: Bilal
+roles:
+- Electrical Engineer
+- Product Designer
+- Maker
+intro: Building hardware that ships — from four top hackathon awards to industrial automation at OPEX Corporation and an assistive
+  robot for senior design. International student from Pakistan, studying EE at Drexel University with a minor in Product Design.
+stats:
+- value: 4×
+  label: Top awards
+- value: '21'
+  label: Months at OPEX
+- value: '5'
+  label: Industry terms
+- value: '11'
+  label: Projects
+hero_photo: hero-me.webp
+hero_photo_phone: hero-me-sm.webp
+resume: ''
+email: mb4399@drexel.edu
+links:
+- label: LinkedIn
+  url: https://www.linkedin.com/in/bilal54/
+- label: GitHub
+  url: https://github.com/Bilu54
+- label: Devpost
+  url: https://devpost.com/mbilalmalik444
+story:
+  label: where it started, at age nine
+  headline: I built an electric boat and wanted to steer it, so I opened my RC car and copied its wiring.
+  paragraphs:
+  - I didn't know what soldering was or which wire was positive. I grew up in the countryside in Pakistan with no internet,
+    so there was nobody to ask. It worked anyway.
+  - Now I study Electrical Engineering at Drexel with a minor in Product Design, and I've spent 21 months at OPEX on machine
+    vision, controls and power for warehouse automation.
+  caption: A boat, an RC car, and no one to ask.
+credit: Designed and built by Bilal, with Claude for the code · Rawalpindi → Philadelphia

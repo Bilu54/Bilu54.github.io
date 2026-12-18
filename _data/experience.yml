@@ -1,0 +1,65 @@
+# ─────────────────────────────────────────────────────────────────────
+#  EXPERIENCE — "industry" is the timeline, "leadership" the six cards.
+#  current: true  marks a role with the orange CURRENT tag.
+#  highlight: true  outlines a leadership card in orange (use one).
+# ─────────────────────────────────────────────────────────────────────
+
+industry:
+- org: OPEX Corporation
+  where: Moorestown, NJ · Industrial automation · Beckhoff TwinCAT and EtherCAT
+  when: Mar 2025 – now · 21 months
+  roles:
+  - title: Research Intern
+    when: Oct 2026 – now
+    current: true
+    points:
+    - 'Electrical engineering on an integrated weighing system for a conveyor: wired and brought up the bench prototype on
+      a Beckhoff EtherCAT load-cell stack, then calibrated and tested it on a machine'
+    - Wrote the TwinCAT 3 PLC program for stability detection, auto-tare and weight capture; the software team integrates
+      against it
+    - 'Planned my own scope as an epic: BOM, power study, harness design, calibration procedure and retrofit kit'
+  - title: Electrical Engineer Co-op
+    when: Mar – Sep 2026
+    points:
+    - Built a low-cost smart camera for conveyor item detection with classical vision, covering camera firmware, detection
+      testing, lighting experiments and PLC integration
+    - Ran a power study for a multi-scanner cabinet, measuring continuous and inrush current with an oscilloscope and current
+      probe to size a shared supply and breaker protection
+    - Proposed an ESP32 controller that drives a remote LED strip from PLC outputs, so the controls team needs no new protocol
+  - title: Research Intern
+    when: Oct 2025 – Mar 2026
+    points:
+    - Explored EtherCAT for in-house use, including feasibility and cost analysis of custom slave boards
+  - title: Electrical Engineer Co-op
+    when: Mar – Sep 2025
+    points:
+    - Configured Beckhoff EtherCAT networks to integrate sensors and actuators across the system
+    - 'Hands-on controls and panel work: PLCs, I/O modules, power distribution, servo and motor control, PCB design'
+- org: Davlyn Manufacturing
+  where: Spring City, PA · Manufacturing Engineer Co-op
+  when: Sep 2023 – Mar 2024
+  points:
+  - Modeled dies in Autodesk Inventor, streamlining replacements and reducing production downtime
+  - Designed an encoder attachment with an Allen-Bradley PLC for precise speed control of heat-treat cylinders
+leadership:
+- where: DragonHacks
+  title: Hardware Track Lead
+  highlight: true
+  text: 'Hosting the hardware track at Drexel''s hackathon: the parts, the space and the help hardware teams need to finish
+    a working build in a weekend.'
+- where: Bambu Lab · 2026 cohort
+  title: School Ambassador
+  text: Demos and workshops that help students bring 3D printing into their engineering projects.
+- where: Drexel University · past
+  title: Student Ambassador
+  text: Represented Drexel to prospective students, guiding international and Pakistani students through applications, visas
+    and settling in.
+- where: Pakistan
+  title: Charity founder
+  text: A small charity back home that supports students in need, alongside mentoring students through admissions.
+- where: Drexel USGA · past
+  title: Pre-Junior Senator
+  text: Represented my class in Drexel's undergraduate student government.
+- where: IEEE · PSA · ISU
+  title: Member
+  text: Active in IEEE, and previously in the Pakistan Student Association and the International Student Union.

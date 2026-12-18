@@ -1,29 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color="braun" data-type="e" data-layout="grid">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spot it, sort it — Bilal</title>
   <meta name="description" content="A robot inspection cell that finds loose bolts on a table, judges each one good or defective with an anomaly-detection model on an Intel integrated GPU, and sorts it into good, reject or hold bins.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#EFEDE8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bilal · Portfolio">
+  <meta property="og:title" content="Spot it, sort it — Bilal">
+  <meta property="og:description" content="A robot inspection cell that finds loose bolts on a table, judges each one good or defective with an anomaly-detection model on an Intel integrated GPU, and sorts it into good, reject or hold bins.">
+  <meta property="og:url" content="https://bilu54.github.io/projects/spot-it-sort-it.html">
+  <meta property="og:image" content="https://bilu54.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bilal, electrical engineering student at Drexel, soldering at a hackathon bench">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spot it, sort it — Bilal">
+  <meta name="twitter:description" content="A robot inspection cell that finds loose bolts on a table, judges each one good or defective with an anomaly-detection model on an Intel integrated GPU, and sorts it into good, reject or hold bins.">
+  <meta name="twitter:image" content="https://bilu54.github.io/assets/share.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/v2.css">
+  <link rel="stylesheet" href="../assets/cases.css">
 </head>
-<body>
-<div class="wrap">
-  <nav>
-    <a class="nav-logo" href="../index.html">Bilal<i></i></a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a class="active" href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#experience">Experience</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+<body class="cs-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Bilal<i></i></a>
+    <ul class="nav" aria-label="Sections">
+      <li><a class="on" href="../index.html#work">Work</a></li><li><a href="../index.html#story">Story</a></li>
+      <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
     </ul>
-  </nav>
+    <div class="tools">
+      <button class="switch" id="theme" role="switch" aria-checked="false" title="Light / dark"><i></i><span>Dark mode</span></button>
+      <a class="key email" href="mailto:mb4399@drexel.edu" data-copy="mb4399@drexel.edu" aria-label="Copy email address">Email</a>
+      <a class="key hot" href="#" data-pending>Resume</a>
+    </div>
+  </div>
+</header>
 
-  <main class="cs">
-    <a class="cs-back" href="../index.html#projects">← All projects</a>
+<div class="sec cs-shell">
+  <div class="deco" aria-hidden="true"><i class="d" style="left:9.8%;top:5.7%;--s:76px;--r:-15deg;--k:9.0;--fx:7px;--fy:-9px;--fr:3deg;--dur:10.3s;--del:-3.7s" data-sp="0.055"><svg viewBox="0 0 48 48"><path d="M4 24h12M32 24h12M16 14v20l16-10zM32 14v20"/><path d="M30 8l5-5M35 3h-4M35 3v4M36 12l5-5M41 7h-4M41 7v4"/></svg></i><i class="d" style="left:94.5%;top:29.4%;--s:76px;--r:-22deg;--k:5.2;--fx:6px;--fy:-8px;--fr:6deg;--dur:15.8s;--del:-11.7s" data-sp="0.069"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="3"/><path d="M24 21C20 10 8 8 6 12s8 9 18 12M24 27c4 11 16 13 18 9s-8-9-18-12"/></svg></i><i class="d far" style="left:4.5%;top:44.0%;--s:92px;--r:9deg;--k:8.9;--fx:2px;--fy:-11px;--fr:-3deg;--dur:15.2s;--del:-9.8s" data-sp="0.061"><svg viewBox="0 0 48 48"><path d="M2 24h9l3-7 5 14 5-14 5 14 5-14 3 7h9"/></svg></i><i class="d disc" style="left:90.2%;top:53.6%;--s:52px;--r:11deg;--k:5.3;--fx:-8px;--fy:-10px;--fr:5deg;--dur:15.1s;--del:-11.6s" data-sp="-0.013"><svg viewBox="0 0 48 48"><path d="M4 24h16M28 24h16M20 12v24M28 12v24"/></svg></i><i class="d disc" style="left:4.8%;top:77.1%;--s:52px;--r:10deg;--k:7.2;--fx:4px;--fy:-10px;--fr:1deg;--dur:15.0s;--del:-7.9s" data-sp="-0.049"><svg viewBox="0 0 48 48"><path d="M6 30C6 14 22 14 22 30M16 30C16 12 34 12 34 30M26 30C26 14 42 14 42 30"/><path d="M6 30L24 44L42 30M24 44v4"/></svg></i><i class="d far" style="left:88.4%;top:92.7%;--s:52px;--r:19deg;--k:6.7;--fx:-5px;--fy:-7px;--fr:-1deg;--dur:9.6s;--del:-9.6s" data-sp="0.022"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="2"/><rect x="18" y="18" width="12" height="12" rx="1"/><path d="M17 6v6M17 36v6M6 17h6M36 17h6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/><path d="M31 6v6M31 36v6M6 31h6M36 31h6"/></svg></i></div>
+  <main class="cs wrap" id="main">
+    <a class="cs-back" href="../index.html#work">← All projects</a>
     <header class="cs-head">
       <div>
         <div class="cs-status"><span class="em entry"><i></i></span>Hackathon · Viam × Intel “Edge of Intelligence” · NYC · Nov 13–14, 2026</div>
@@ -42,29 +66,63 @@
       <figcaption>The cell: orange inspection sheet, calibration board, and good, reject and hold bins the overhead camera finds by color.</figcaption>
     </figure>
 
-<section class="cs-sec"><h2>The problem</h2><div class="body"><p>Defective bolts, marked with tape plus one defect type never shown before judging, had to be found among good ones and sorted by a robot arm. Every decision had to be logged with a confidence and a timestamp.</p><p>Bolts could lie anywhere at any angle, or stand upright. A standard anomaly model treats an unfamiliar position or angle as a defect, so the pose had to be taken out of the problem before the model saw the bolt.</p></div></section>
-<section class="cs-sec"><h2>How it works</h2><div class="body"><div class="chain"><span>Wrist camera</span><i></i><span class="hot">Locate</span><i></i><span class="hot">Align</span><i></i><span>PatchCore · Arc GPU</span><i></i><span>Good / Hold / Reject</span><i></i><span>Pick & place</span></div><ul class="exp-list"><li><strong>Locate:</strong> from a fixed home pose, a color mask finds each bolt's center, angle and size on the orange sheet. Lying bolts are picked most-isolated first.</li><li><strong>Align:</strong> each bolt is rotated level, centered, cropped, put on a flat background and flipped head-right, so the model judges the bolt and not its position or lighting.</li><li><strong>Decide:</strong> the model scores 0–1, two limits split good, hold and reject, and the decision is logged to CSV before the arm moves.</li><li><strong>Pick:</strong> a pixel-to-arm calibration aims the grasp, the gripper position confirms the grab, and a miss triggers a re-locate and retry. A final scan repeats until the sheet is empty for 3 s.</li><li><strong>Standing bolts:</strong> found by shape plus a depth check over 30 mm, picked by the tip, tilted 55° and laid flat, then inspected like any other bolt.</li></ul></div></section>
-<section class="cs-sec"><h2>Results</h2><div class="body"><div class="stats"><div class="stat"><b>14.8 <em>ms</em></b><span>Inference on the Arc GPU, against 35.9 ms on the CPU and 34.2 ms on the NPU, same model and machine.</span></div><div class="stat"><b>0.10–0.49</b><span>Good-bolt scores after alignment, against 0.74–1.00 for taped ones. Without alignment the ranges overlapped.</span></div><div class="stat"><b>≤3.2 <em>mm</em></b><span>Pick calibration residual, replacing hand-taught points that were 10–18 mm off.</span></div><div class="stat"><b>55–66 <em>s</em></b><span>Full rehearsal run: six scattered bolts including one standing, with lay-down and final scan.</span></div></div><p>A bolt with a nut, never seen in training, scored 1.00 and was rejected. In the final rehearsal the cell got 5 of 6 bolts right; one taped bolt scored 0.559 and passed as good. Time from seeing a lying bolt to first arm motion was 0.3–0.6 s.</p></div></section>
-<section class="cs-sec"><h2>Hardest problem</h2><div class="body"><div class="story"><p>On day 2 the lighting changed, and the same good bolt scored anywhere from 0.54 to 0.76 depending on where it lay. It looked like a lighting or model problem.</p><p>I opened the training crops and saw the bolts looked broken, in pieces. Shiny bolts mirror the orange sheet, so the hue-only mask was erasing half of each bolt as background. One bolt measured 21 px wide instead of 42.</p><p>We changed the mask to compare each pixel's saturation and brightness with the sheet right around it. The bolts came out whole, and we retrained on both lighting conditions.</p></div></div></section>
-<section class="cs-sec"><h2>Gallery</h2><div class="body"><div class="gallery"><figure><a href="../img/viam-cell.webp" data-cap="The xArm6 station with the inspection sheet and bins."><img src="../img/viam-cell-sm.webp" alt="The xArm6 station with the inspection sheet and bins." loading="lazy"></a><figcaption>The xArm6 station with the inspection sheet and bins.</figcaption></figure><figure><a href="../img/viam-bins.webp" data-cap="Overhead view with the calibration board and color-coded bins."><img src="../img/viam-bins-sm.webp" alt="Overhead view with the calibration board and color-coded bins." loading="lazy"></a><figcaption>Overhead view with the calibration board and color-coded bins.</figcaption></figure></div></div></section>
-<section class="cs-sec"><h2>What's next</h2><div class="body"><ul class="exp-list"><li>Combine the two trained models, which fail in opposite directions. The averaging code exists but hasn't been tested.</li><li>Replace the colored sheet with a general detector, inspect each bolt twice with a roll between views, and move the control loop onto the robot computer.</li></ul></div></section>
-<section class="cs-sec"><h2>Credits</h2><div class="body"><p>Team of three. One teammate packaged the bolt-alignment step as a Viam registry module.</p><p>The code was written with an AI assistant (Claude) from my observations and decisions.</p></div></section>
+<section class="cs-sec"><h2>The problem<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><p>Defective bolts, marked with tape plus one defect type never shown before judging, had to be found among good ones and sorted by a robot arm. Every decision had to be logged with a confidence and a timestamp.</p><p>Bolts could lie anywhere at any angle, or stand upright. A standard anomaly model treats an unfamiliar position or angle as a defect, so the pose had to be taken out of the problem before the model saw the bolt.</p></div></section>
+<section class="cs-sec"><h2>How it works<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="chain"><span>Wrist camera</span><i></i><span class="hot">Locate</span><i></i><span class="hot">Align</span><i></i><span>PatchCore · Arc GPU</span><i></i><span>Good / Hold / Reject</span><i></i><span>Pick & place</span></div><ul class="exp-list"><li><strong>Locate:</strong> from a fixed home pose, a color mask finds each bolt's center, angle and size on the orange sheet. Lying bolts are picked most-isolated first.</li><li><strong>Align:</strong> each bolt is rotated level, centered, cropped, put on a flat background and flipped head-right, so the model judges the bolt and not its position or lighting.</li><li><strong>Decide:</strong> the model scores 0–1, two limits split good, hold and reject, and the decision is logged to CSV before the arm moves.</li><li><strong>Pick:</strong> a pixel-to-arm calibration aims the grasp, the gripper position confirms the grab, and a miss triggers a re-locate and retry. A final scan repeats until the sheet is empty for 3 s.</li><li><strong>Standing bolts:</strong> found by shape plus a depth check over 30 mm, picked by the tip, tilted 55° and laid flat, then inspected like any other bolt.</li></ul></div></section>
+<section class="cs-sec"><h2>Results<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="stats"><div class="stat"><b>14.8 <em>ms</em></b><span>Inference on the Arc GPU, against 35.9 ms on the CPU and 34.2 ms on the NPU, same model and machine.</span></div><div class="stat"><b>0.10–0.49</b><span>Good-bolt scores after alignment, against 0.74–1.00 for taped ones. Without alignment the ranges overlapped.</span></div><div class="stat"><b>≤3.2 <em>mm</em></b><span>Pick calibration residual, replacing hand-taught points that were 10–18 mm off.</span></div><div class="stat"><b>55–66 <em>s</em></b><span>Full rehearsal run: six scattered bolts including one standing, with lay-down and final scan.</span></div></div><p>A bolt with a nut, never seen in training, scored 1.00 and was rejected. In the final rehearsal the cell got 5 of 6 bolts right; one taped bolt scored 0.559 and passed as good. Time from seeing a lying bolt to first arm motion was 0.3–0.6 s.</p></div></section>
+<section class="cs-sec"><h2>Hardest problem<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="story"><p>On day 2 the lighting changed, and the same good bolt scored anywhere from 0.54 to 0.76 depending on where it lay. It looked like a lighting or model problem.</p><p>I opened the training crops and saw the bolts looked broken, in pieces. Shiny bolts mirror the orange sheet, so the hue-only mask was erasing half of each bolt as background. One bolt measured 21 px wide instead of 42.</p><p>We changed the mask to compare each pixel's saturation and brightness with the sheet right around it. The bolts came out whole, and we retrained on both lighting conditions.</p></div></div></section>
+<section class="cs-sec"><h2>Gallery<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="gallery"><figure><a href="../img/viam-cell.webp" data-cap="The xArm6 station with the inspection sheet and bins."><img src="../img/viam-cell-sm.webp" alt="The xArm6 station with the inspection sheet and bins." loading="lazy"></a><figcaption>The xArm6 station with the inspection sheet and bins.</figcaption></figure><figure><a href="../img/viam-bins.webp" data-cap="Overhead view with the calibration board and color-coded bins."><img src="../img/viam-bins-sm.webp" alt="Overhead view with the calibration board and color-coded bins." loading="lazy"></a><figcaption>Overhead view with the calibration board and color-coded bins.</figcaption></figure></div></div></section>
+<section class="cs-sec"><h2>What's next<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><ul class="exp-list"><li>Combine the two trained models, which fail in opposite directions. The averaging code exists but hasn't been tested.</li><li>Replace the colored sheet with a general detector, inspect each bolt twice with a roll between views, and move the control loop onto the robot computer.</li></ul></div></section>
+<section class="cs-sec"><h2>Credits<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><p>Team of three. One teammate packaged the bolt-alignment step as a Viam registry module.</p><p>The code was written with an AI assistant (Claude) from my observations and decisions.</p></div></section>
 
     <div class="cs-next">
       <a class="cs-back" href="reach.html">← REACH</a>
       <a class="cs-back" href="pulsebot.html">PulseBot →</a>
     </div>
   </main>
-
-  <footer>
-    <p>© 2026 Bilal — Built with intention</p>
-    <p>Drexel University · Philadelphia, PA</p>
-  </footer>
 </div>
 
+<section class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div><h2>Let’s build something.<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2></div>
+      <svg class="arch" viewBox="0 0 90 46" aria-hidden="true"><path d="M8 46 V38 A37 37 0 0 1 82 38 V46"/><path d="M18 46 V38 A27 27 0 0 1 72 38 V46"/><path d="M28 46 V38 A17 17 0 0 1 62 38 V46"/></svg>
+    </div>
+    <div class="row">
+      <a class="key hot" href="mailto:mb4399@drexel.edu">mb4399@drexel.edu</a>
+      <a class="key" href="https://www.linkedin.com/in/bilal54/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="key" href="https://github.com/Bilu54" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="key" href="https://devpost.com/mbilalmalik444" target="_blank" rel="noopener">Devpost ↗</a>
+    </div>
+    <div class="colophon">
+      <p>Designed and built by Bilal, with Claude for the code · Rawalpindi → Philadelphia</p>
+      <p>© 2026 Muhammad Bilal. Photos, drawings and writing: all rights reserved.</p>
+    </div>
+  </div>
+</section>
+
 <div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img alt=""><p></p></div>
+<div class="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
+  var root = document.documentElement;
+  try { if (localStorage.getItem('theme') === 'dark') root.dataset.color = 'dark'; } catch (e) {}
+  var sw = document.getElementById('theme');
+  sw.setAttribute('aria-checked', root.dataset.color === 'dark');
+  sw.addEventListener('click', function () {
+    root.dataset.color = root.dataset.color === 'dark' ? 'braun' : 'dark';
+    sw.setAttribute('aria-checked', root.dataset.color === 'dark');
+    try { localStorage.setItem('theme', root.dataset.color === 'dark' ? 'dark' : 'light'); } catch (e) {}
+  });
+  var toast = document.querySelector('.toast'), tt;
+  function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1800); }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { say('Email copied · ' + b.dataset.copy); }, function () { location.href = 'mailto:' + b.dataset.copy; });
+      else location.href = 'mailto:' + b.dataset.copy;
+    });
+  });
+  document.querySelectorAll('[data-pending]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); say('Resume coming soon'); }); });
   var lb = document.getElementById('lb'), im = lb.querySelector('img'), cap = lb.querySelector('p');
   document.querySelectorAll('a[data-cap]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -75,6 +133,11 @@
   function close() { lb.classList.remove('on'); im.removeAttribute('src'); }
   lb.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches)
+    addEventListener('pointermove', function (e) {
+      root.style.setProperty('--mx', (-(e.clientX / innerWidth - .5) * 2).toFixed(3));
+      root.style.setProperty('--my', (-(e.clientY / innerHeight - .5) * 2).toFixed(3));
+    }, { passive: true });
 })();
 </script>
 </body>

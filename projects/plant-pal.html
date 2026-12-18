@@ -1,29 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color="braun" data-type="e" data-layout="grid">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plant Pal — Bilal</title>
   <meta name="description" content="An IoT plant-health monitor that grew from one all-in-one probe into separate plant probes and a room station, then into a custom PCB I designed and had fabricated.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#EFEDE8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bilal · Portfolio">
+  <meta property="og:title" content="Plant Pal — Bilal">
+  <meta property="og:description" content="An IoT plant-health monitor that grew from one all-in-one probe into separate plant probes and a room station, then into a custom PCB I designed and had fabricated.">
+  <meta property="og:url" content="https://bilu54.github.io/projects/plant-pal.html">
+  <meta property="og:image" content="https://bilu54.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bilal, electrical engineering student at Drexel, soldering at a hackathon bench">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plant Pal — Bilal">
+  <meta name="twitter:description" content="An IoT plant-health monitor that grew from one all-in-one probe into separate plant probes and a room station, then into a custom PCB I designed and had fabricated.">
+  <meta name="twitter:image" content="https://bilu54.github.io/assets/share.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/v2.css">
+  <link rel="stylesheet" href="../assets/cases.css">
 </head>
-<body>
-<div class="wrap">
-  <nav>
-    <a class="nav-logo" href="../index.html">Bilal<i></i></a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a class="active" href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#experience">Experience</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+<body class="cs-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Bilal<i></i></a>
+    <ul class="nav" aria-label="Sections">
+      <li><a class="on" href="../index.html#work">Work</a></li><li><a href="../index.html#story">Story</a></li>
+      <li><a href="../index.html#experience">Experience</a></li><li><a href="../index.html#contact">Contact</a></li>
     </ul>
-  </nav>
+    <div class="tools">
+      <button class="switch" id="theme" role="switch" aria-checked="false" title="Light / dark"><i></i><span>Dark mode</span></button>
+      <a class="key email" href="mailto:mb4399@drexel.edu" data-copy="mb4399@drexel.edu" aria-label="Copy email address">Email</a>
+      <a class="key hot" href="#" data-pending>Resume</a>
+    </div>
+  </div>
+</header>
 
-  <main class="cs">
-    <a class="cs-back" href="../index.html#projects">← All projects</a>
+<div class="sec cs-shell">
+  <div class="deco" aria-hidden="true"><i class="d" style="left:5.7%;top:5.1%;--s:64px;--r:17deg;--k:6.7;--fx:3px;--fy:-6px;--fr:7deg;--dur:15.1s;--del:-8.6s" data-sp="0.055"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(0 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(45 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(90 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(135 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(180 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(225 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(270 24 24)"/><ellipse cx="24" cy="9" rx="3.2" ry="5" transform="rotate(315 24 24)"/></svg></i><i class="d" style="left:95.6%;top:24.0%;--s:64px;--r:23deg;--k:8.9;--fx:-6px;--fy:-7px;--fr:-7deg;--dur:11.4s;--del:-4.0s" data-sp="0.018"><svg viewBox="0 0 48 48"><path d="M4 40h12l10-10h18M4 30h8l12-12h20"/><circle cx="44" cy="30" r="2.5"/><circle cx="44" cy="18" r="2.5"/><circle cx="4" cy="40" r="2.5"/></svg></i><i class="d far" style="left:2.3%;top:43.7%;--s:52px;--r:-24deg;--k:13.3;--fx:-2px;--fy:-10px;--fr:-2deg;--dur:11.6s;--del:-4.2s" data-sp="0.012"><svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="30" rx="3"/><path d="M8 28c4 0 4-12 8-12s4 12 8 12 4-12 8-12 4 12 8 12"/><path d="M14 44h20"/></svg></i><i class="d" style="left:87.7%;top:54.0%;--s:52px;--r:-9deg;--k:9.3;--fx:-6px;--fy:-12px;--fr:7deg;--dur:14.8s;--del:-5.5s" data-sp="0.078"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="13"/></svg></i><i class="d" style="left:2.2%;top:75.7%;--s:52px;--r:-2deg;--k:5.5;--fx:-0px;--fy:-7px;--fr:8deg;--dur:9.9s;--del:-4.3s" data-sp="-0.046"><svg viewBox="0 0 48 48"><path d="M4 24h12M32 24h12M16 14v20l16-10zM32 14v20"/><path d="M30 8l5-5M35 3h-4M35 3v4M36 12l5-5M41 7h-4M41 7v4"/></svg></i><i class="d disc far" style="left:95.0%;top:92.1%;--s:30px;--r:-6deg;--k:5.8;--fx:-2px;--fy:-12px;--fr:4deg;--dur:12.6s;--del:-3.0s" data-sp="-0.072"><svg viewBox="0 0 20 20" class="fill"><path d="M10 0C10.8 6.5 13.5 9.2 20 10C13.5 10.8 10.8 13.5 10 20C9.2 13.5 6.5 10.8 0 10C6.5 9.2 9.2 6.5 10 0Z"/></svg></i></div>
+  <main class="cs wrap" id="main">
+    <a class="cs-back" href="../index.html#work">← All projects</a>
     <header class="cs-head">
       <div>
         <div class="cs-status"><span class="em first"><i></i></span>2nd · MakeNJIT 2025 → Autodesk Hardware Track · DragonHacks 2025 → custom PCB</div>
@@ -42,28 +66,62 @@
       <figcaption>Plant Pal V2: the room station's round display next to a plant probe with a light-pipe status leaf.</figcaption>
     </figure>
 
-<section class="cs-sec"><h2>The problem</h2><div class="body"><p>Healthy plants need the right soil moisture, temperature, humidity and light, and checking them one by one doesn't scale past a few plants.</p><p>Plant Pal splits the job: small probes watch each plant, and one station watches the room.</p></div></section>
-<section class="cs-sec"><h2>Three versions</h2><div class="body"><div class="versions"><div class="version"><h3>V1</h3><div class="when">MakeNJIT 2025 · 2nd of 30 teams</div><p>An all-in-one ESP32 probe with soil moisture, temperature, humidity and light sensing, an OLED, and red and green status LEDs. Wi-Fi linked it to cloud logging, a mobile app and a website.</p></div><div class="version"><h3>V2</h3><div class="when">DragonHacks 2025 · Autodesk Hardware Track</div><p>Split into plant probes (XIAO ESP32, soil moisture, light, RGB status in a light-pipe leaf) and a room station (ESP32, temperature, humidity, MQ9 air quality, 1.28-inch round display with custom icons). The probes are designed to report to the station over ESP-NOW.</p></div><div class="version"><h3>V2.1</h3><div class="when">Custom PCB · fabricated</div><p>A compact board I designed and had fabricated, with a 25 × 25 mm footprint demonstrated. The next revision adds 0603 power LEDs and an edge-card programming connector.</p></div></div></div></section>
-<section class="cs-sec"><h2>Hardest problem</h2><div class="body"><div class="story"><p>V1 put every sensor in one device, which meant one full setup per plant. It didn't scale.</p><p>For V2 I separated what belongs to each plant (soil moisture and light) from what belongs to the room (temperature, humidity and air quality). Each plant gets a small, cheap probe, and one station covers the whole room.</p></div></div></section>
-<section class="cs-sec"><h2>Gallery</h2><div class="body"><div class="gallery"><figure><a href="../img/plantpal-v2-plant.webp" data-cap="A V2 probe in a pothos, status leaf glowing green."><img src="../img/plantpal-v2-plant-sm.webp" alt="A V2 probe in a pothos, status leaf glowing green." loading="lazy"></a><figcaption>A V2 probe in a pothos, status leaf glowing green.</figcaption></figure><figure><a href="../img/plantpal-v1-case.webp" data-cap="V1 in its printed case."><img src="../img/plantpal-v1-case-sm.webp" alt="V1 in its printed case." loading="lazy"></a><figcaption>V1 in its printed case.</figcaption></figure><figure><a href="../img/plantpal-v1-bare.webp" data-cap="V1 internals: OLED, sensor, status LEDs and capacitive probe."><img src="../img/plantpal-v1-bare-sm.webp" alt="V1 internals: OLED, sensor, status LEDs and capacitive probe." loading="lazy"></a><figcaption>V1 internals: OLED, sensor, status LEDs and capacitive probe.</figcaption></figure><figure class="contain"><a href="../img/plantpal-v21-pcb.webp" data-cap="V2.1 custom PCB layout."><img src="../img/plantpal-v21-pcb-sm.webp" alt="V2.1 custom PCB layout." loading="lazy"></a><figcaption>V2.1 custom PCB layout.</figcaption></figure><figure><a href="../img/plantpal-v1-solder.webp" data-cap="Soldering V1 at MakeNJIT 2025."><img src="../img/plantpal-v1-solder-sm.webp" alt="Soldering V1 at MakeNJIT 2025." loading="lazy"></a><figcaption>Soldering V1 at MakeNJIT 2025.</figcaption></figure><figure><a href="../img/plantpal-v2-award.webp" data-cap="Autodesk Hardware Track winner at DragonHacks 2025."><img src="../img/plantpal-v2-award-sm.webp" alt="Autodesk Hardware Track winner at DragonHacks 2025." loading="lazy"></a><figcaption>Autodesk Hardware Track winner at DragonHacks 2025.</figcaption></figure></div></div></section>
-<section class="cs-sec"><h2>What's next</h2><div class="body"><ul class="exp-list"><li>Validate the ESP-NOW link with several plants at once.</li><li>Build the V2 app and dashboard, finish the compact PCB, and add sleep modes for battery life.</li></ul></div></section>
-<section class="cs-sec"><h2>Credits</h2><div class="body"><p>Built with my hackathon teams at MakeNJIT and DragonHacks, which I led.</p></div></section>
+<section class="cs-sec"><h2>The problem<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><p>Healthy plants need the right soil moisture, temperature, humidity and light, and checking them one by one doesn't scale past a few plants.</p><p>Plant Pal splits the job: small probes watch each plant, and one station watches the room.</p></div></section>
+<section class="cs-sec"><h2>Three versions<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="versions"><div class="version"><h3>V1</h3><div class="when">MakeNJIT 2025 · 2nd of 30 teams</div><p>An all-in-one ESP32 probe with soil moisture, temperature, humidity and light sensing, an OLED, and red and green status LEDs. Wi-Fi linked it to cloud logging, a mobile app and a website.</p></div><div class="version"><h3>V2</h3><div class="when">DragonHacks 2025 · Autodesk Hardware Track</div><p>Split into plant probes (XIAO ESP32, soil moisture, light, RGB status in a light-pipe leaf) and a room station (ESP32, temperature, humidity, MQ9 air quality, 1.28-inch round display with custom icons). The probes are designed to report to the station over ESP-NOW.</p></div><div class="version"><h3>V2.1</h3><div class="when">Custom PCB · fabricated</div><p>A compact board I designed and had fabricated, with a 25 × 25 mm footprint demonstrated. The next revision adds 0603 power LEDs and an edge-card programming connector.</p></div></div></div></section>
+<section class="cs-sec"><h2>Hardest problem<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="story"><p>V1 put every sensor in one device, which meant one full setup per plant. It didn't scale.</p><p>For V2 I separated what belongs to each plant (soil moisture and light) from what belongs to the room (temperature, humidity and air quality). Each plant gets a small, cheap probe, and one station covers the whole room.</p></div></div></section>
+<section class="cs-sec"><h2>Gallery<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><div class="gallery"><figure><a href="../img/plantpal-v2-plant.webp" data-cap="A V2 probe in a pothos, status leaf glowing green."><img src="../img/plantpal-v2-plant-sm.webp" alt="A V2 probe in a pothos, status leaf glowing green." loading="lazy"></a><figcaption>A V2 probe in a pothos, status leaf glowing green.</figcaption></figure><figure><a href="../img/plantpal-v1-case.webp" data-cap="V1 in its printed case."><img src="../img/plantpal-v1-case-sm.webp" alt="V1 in its printed case." loading="lazy"></a><figcaption>V1 in its printed case.</figcaption></figure><figure><a href="../img/plantpal-v1-bare.webp" data-cap="V1 internals: OLED, sensor, status LEDs and capacitive probe."><img src="../img/plantpal-v1-bare-sm.webp" alt="V1 internals: OLED, sensor, status LEDs and capacitive probe." loading="lazy"></a><figcaption>V1 internals: OLED, sensor, status LEDs and capacitive probe.</figcaption></figure><figure class="contain"><a href="../img/plantpal-v21-pcb.webp" data-cap="V2.1 custom PCB layout."><img src="../img/plantpal-v21-pcb-sm.webp" alt="V2.1 custom PCB layout." loading="lazy"></a><figcaption>V2.1 custom PCB layout.</figcaption></figure><figure><a href="../img/plantpal-v1-solder.webp" data-cap="Soldering V1 at MakeNJIT 2025."><img src="../img/plantpal-v1-solder-sm.webp" alt="Soldering V1 at MakeNJIT 2025." loading="lazy"></a><figcaption>Soldering V1 at MakeNJIT 2025.</figcaption></figure><figure><a href="../img/plantpal-v2-award.webp" data-cap="Autodesk Hardware Track winner at DragonHacks 2025."><img src="../img/plantpal-v2-award-sm.webp" alt="Autodesk Hardware Track winner at DragonHacks 2025." loading="lazy"></a><figcaption>Autodesk Hardware Track winner at DragonHacks 2025.</figcaption></figure></div></div></section>
+<section class="cs-sec"><h2>What's next<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><ul class="exp-list"><li>Validate the ESP-NOW link with several plants at once.</li><li>Build the V2 app and dashboard, finish the compact PCB, and add sleep modes for battery life.</li></ul></div></section>
+<section class="cs-sec"><h2>Credits<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2><div class="body"><p>Built with my hackathon teams at MakeNJIT and DragonHacks, which I led.</p></div></section>
 
     <div class="cs-next">
       <a class="cs-back" href="tether.html">← Tether</a>
       <a class="cs-back" href="reach.html">REACH →</a>
     </div>
   </main>
-
-  <footer>
-    <p>© 2026 Bilal — Built with intention</p>
-    <p>Drexel University · Philadelphia, PA</p>
-  </footer>
 </div>
 
+<section class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div><h2>Let’s build something.<svg class="spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 C10.8 6.5 13.5 9.2 20 10 C13.5 10.8 10.8 13.5 10 20 C9.2 13.5 6.5 10.8 0 10 C6.5 9.2 9.2 6.5 10 0Z"/></svg></h2></div>
+      <svg class="arch" viewBox="0 0 90 46" aria-hidden="true"><path d="M8 46 V38 A37 37 0 0 1 82 38 V46"/><path d="M18 46 V38 A27 27 0 0 1 72 38 V46"/><path d="M28 46 V38 A17 17 0 0 1 62 38 V46"/></svg>
+    </div>
+    <div class="row">
+      <a class="key hot" href="mailto:mb4399@drexel.edu">mb4399@drexel.edu</a>
+      <a class="key" href="https://www.linkedin.com/in/bilal54/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="key" href="https://github.com/Bilu54" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="key" href="https://devpost.com/mbilalmalik444" target="_blank" rel="noopener">Devpost ↗</a>
+    </div>
+    <div class="colophon">
+      <p>Designed and built by Bilal, with Claude for the code · Rawalpindi → Philadelphia</p>
+      <p>© 2026 Muhammad Bilal. Photos, drawings and writing: all rights reserved.</p>
+    </div>
+  </div>
+</section>
+
 <div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img alt=""><p></p></div>
+<div class="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
+  var root = document.documentElement;
+  try { if (localStorage.getItem('theme') === 'dark') root.dataset.color = 'dark'; } catch (e) {}
+  var sw = document.getElementById('theme');
+  sw.setAttribute('aria-checked', root.dataset.color === 'dark');
+  sw.addEventListener('click', function () {
+    root.dataset.color = root.dataset.color === 'dark' ? 'braun' : 'dark';
+    sw.setAttribute('aria-checked', root.dataset.color === 'dark');
+    try { localStorage.setItem('theme', root.dataset.color === 'dark' ? 'dark' : 'light'); } catch (e) {}
+  });
+  var toast = document.querySelector('.toast'), tt;
+  function say(m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1800); }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { say('Email copied · ' + b.dataset.copy); }, function () { location.href = 'mailto:' + b.dataset.copy; });
+      else location.href = 'mailto:' + b.dataset.copy;
+    });
+  });
+  document.querySelectorAll('[data-pending]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); say('Resume coming soon'); }); });
   var lb = document.getElementById('lb'), im = lb.querySelector('img'), cap = lb.querySelector('p');
   document.querySelectorAll('a[data-cap]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -74,6 +132,11 @@
   function close() { lb.classList.remove('on'); im.removeAttribute('src'); }
   lb.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches)
+    addEventListener('pointermove', function (e) {
+      root.style.setProperty('--mx', (-(e.clientX / innerWidth - .5) * 2).toFixed(3));
+      root.style.setProperty('--my', (-(e.clientY / innerHeight - .5) * 2).toFixed(3));
+    }, { passive: true });
 })();
 </script>
 </body>

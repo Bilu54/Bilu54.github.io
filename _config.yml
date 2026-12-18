@@ -1,0 +1,3 @@
+# GitHub Pages builds index.html from the files in _data/.
+title: Bilal
+exclude: [README.md]
